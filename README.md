@@ -1,6 +1,6 @@
 # Dance Agent
 
-See how the same dancer moves to the same music with different style prompts. The showcase plays precomputed dances offline. The music, motion data and default avatar are included.
+See how the same dancer moves to the same music with different style prompts. The showcase plays precomputed dances offline. The music, motion data and both avatars are included.
 
 ## Quick start
 
@@ -8,7 +8,7 @@ See how the same dancer moves to the same music with different style prompts. Th
 2. Open **index.html** in desktop Chrome. The first example opens paused at **8.8 seconds**.
 3. Click **Loop 7.8–10.5 s** to replay the highlighted move, or **From start** to watch all 20 seconds with music.
 
-You can also open **studio.html** to try a different avatar. Use the top navigation to switch views. Opening either HTML file directly requires no Python installation, model download or server connection.
+Open [Avatar studio](studio.html) and select **Studio** or **Sakurada** to switch dancers. Use the top navigation to switch views. Opening either HTML file directly requires no Python installation, model download or server connection.
 
 | View | Where to start | What you can do |
 | --- | --- | --- |
@@ -32,7 +32,8 @@ In **Compare**, choose a track from the playlist and click **Loop**. Switch to *
 
 In **Avatar studio**, try E08 for energy, E10 for dance style or E01 for body movements. Switch versions of the same track while it plays to keep the music in sync.
 
-- Select **Import avatar** or drop a local `.vrm` file onto the stage. **Restore default** brings back the included dancer. Avatar changes apply only to the current studio session.
+- Under **Avatar**, click **Studio** or **Sakurada**. Pause E08 at 8.8 s to compare the same pose, or switch during playback. The time, music, speed and camera view stay in sync. In full screen, look for both portraits at the bottom of the stage.
+- On a phone, the first switch may take a moment to load. To use your own dancer, select **Import avatar** or drag a local VRM file onto the stage. Click either portrait to return to a built-in dancer. Refreshing the page restores Studio.
 - Drag to rotate, scroll to zoom and double-click to return to the front view.
 - Turn on **Show motion source** to see which frames the agent retrieved and which frames EDGE generated.
 
@@ -65,3 +66,5 @@ With Python 3 installed, double-click **Start_Mac.command** on macOS or **Start_
 You can also open a terminal in the extracted folder and run `python3 serve.py --port 0` on macOS or `py -3 serve.py --port 0` on Windows. This picks an available port and opens the browser automatically.
 
 [Reproduce the scores](scoring/README.md) · [3D motion data](stage/TRACKS.md) · [Inter font license](lib/LICENSE-Inter.txt)
+
+The second dancer is [Sakurada Fumiriya](https://vroid.pixiv.help/hc/en-us/articles/360014788554-Sakurada-Fumiriya), a CC0 sample from pixiv’s VRoid project. The viewer uses a copy with smaller textures for faster loading.

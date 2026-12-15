@@ -10,3 +10,5 @@
 ## Viewer
 
 The default avatar is VRM1_Constraint_Twist_Sample v1.0.1, © 2022 pixiv Inc. The file contains its [VRM 1.0 permissions](https://vrm.dev/licenses/1.0/). The viewer uses [Three.js](https://github.com/mrdoob/three.js), [three-vrm](https://github.com/pixiv/three-vrm) and [Inter](lib/LICENSE-Inter.txt).
+
+The second built-in avatar is [Sakurada Fumiriya](https://vroid.pixiv.help/hc/en-us/articles/360014788554-Sakurada-Fumiriya), released under [CC0](https://creativecommons.org/publicdomain/zero/1.0/) by the VRoid project at pixiv. The [VRM source](https://github.com/madjin/vrm-samples/blob/master/vroid/beta/Sakurada_Fumiriya.vrm) retains its original rig and mesh in the viewer. We reduced texture resolution for the web.

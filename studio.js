@@ -10,7 +10,7 @@
     E01:{src:'098',bpm:101,at:3.8,items:{arm_open:'Open arms',leg_lift:'Knee lift',torso_turn:'Torso turn',no_leg:'Arms only',B:'Music only'}}
   };
   const audio=$('music'), range=$('timeRange'), source=$('debugSegmentsToggle');
-  let track='',motion,position=0,speed=1,run=0,version=0,draw=()=>{},initial=true;
+  let track='',motion,position=0,speed=1,run=0,version=0,draw=()=>{};
   const wave=$('wave'),ctx=wave.getContext('2d');
   function timeline(){
     const w=wave.clientWidth,h=wave.clientHeight,dpr=Math.min(2,devicePixelRatio||1);
@@ -89,6 +89,8 @@
   const player=$('player');
   function expanded(){
     const yes=!!document.fullscreenElement||player.classList.contains('big');
+    const slot=yes?$('viewport'):$('avatarSlot');
+    if($('avatarOptions').parentNode!==slot)slot.append($('avatarOptions'));
     setIcon('expand',yes?'shrink':'expand',yes?'Exit full screen':'Full screen');
   }
   $('expand').onclick=async()=>{
@@ -101,7 +103,7 @@
   window.addEventListener('keydown',e=>{
     if(e.key==='Escape'){player.classList.remove('big');expanded();return}
     if($('panel').open||e.metaKey||e.ctrlKey||e.altKey)return;
-    if(e.code==='Space'&&e.target!==source){
+    if(e.code==='Space'&&e.target!==source&&!e.target.closest('[data-avatar]')){
       e.preventDefault();if(!e.repeat)$('play').click();
     }
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();seek(position+(e.key==='ArrowRight'?1:-1))}
@@ -154,7 +156,6 @@
   const ink=pen.getContext('2d'),shadow=ink.createRadialGradient(64,64,0,64,64,64);
   shadow.addColorStop(0,'#140e2b9e');shadow.addColorStop(1,'#140e2b00');ink.fillStyle=shadow;ink.fillRect(0,0,128,128);
   blob.material.map=new T.CanvasTexture(pen);blob.rotation.x=-Math.PI/2;blob.renderOrder=2;scene.add(blob);
-  const bytes=Uint8Array.from(atob(window.C3Avatar),c=>c.charCodeAt(0));window.C3Avatar=null;
   const manager=new T.LoadingManager();
   manager.setURLModifier(u=>{if(!/^(blob:|data:)/.test(u))throw Error('Use an embedded VRM model');return u});
   const model=new GLTFLoader(manager);model.register(p=>new VRMLoaderPlugin(p));
@@ -204,15 +205,29 @@
     preset(view);timeline();if(person)renderer.render(scene,camera);
   };
   new ResizeObserver(resize).observe($('viewport'));resize();
-  let request=0;
-  async function loadAvatar(file){
-    if(file&&!file.name.toLowerCase().endsWith('.vrm')){notice('Choose a .vrm avatar file.');return}
-    const ticket=++request;
-    notice('');$('loader').hidden=false;$('loader').textContent='Loading avatar…';
+  // The second rig loads only in Studio. A local script also works when launched from file://.
+  function decodeRig(base64){
+    if(typeof Uint8Array.fromBase64==='function')return Uint8Array.fromBase64(base64).buffer;
+    const raw=atob(base64),out=new Uint8Array(raw.length);
+    for(let i=0;i<out.length;i++)out[i]=raw.charCodeAt(i);
+    return out.buffer;
+  }
+  function sakuradaData(){
+    return new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src='studio-data/sakurada.js';
+      script.onload=()=>{
+        try{resolve(decodeRig(window.C3Sakurada))}
+        catch(e){reject(e)}
+        finally{window.C3Sakurada=null;script.remove()}
+      };
+      script.onerror=()=>{script.remove();reject(Error('Avatar download failed'))};
+      document.head.append(script);
+    });
+  }
+  async function prepareRig(data,key){
+    const gltf=await model.parseAsync(data,'');
     try{
-      const data=file?await file.arrayBuffer():bytes.buffer.slice(0);
-      const gltf=await model.parseAsync(data,'');
-      if(ticket!==request){VRMUtils.deepDispose(gltf.scene);return}
       const vrm=gltf.userData.vrm;
       if(!vrm?.humanoid)throw Error('Missing VRM rig');
       const v0=String(vrm.meta?.metaVersion||'1').startsWith('0');
@@ -223,29 +238,89 @@
       const height=rest('head')+.16,scale=rest('hips')/.95;
       const bones={};for(const name in motion.bones){const b=vrm.humanoid.getNormalizedBoneNode(name);if(b)bones[name]=b}
       if(!bones.hips||!(height>0&&scale>0))throw Error('Invalid rig');
-      const old=person;
-      person={vrm,bones,height,scale,sign:v0?-1:1};
-      floor.scale.setScalar(height/1.72);scene.add(vrm.scene);
-      if(old){scene.remove(old.vrm.scene);VRMUtils.deepDispose(old.vrm.scene)}
-      draw(position,true);preset(view||'front');
-      $('name').textContent=file?file.name:'Studio dancer';
-      $('restore').hidden=!file;
-      $('portrait').querySelector('img').hidden=!!file;
-      $('portrait').querySelector('span').hidden=!file;
-      initial=false;
+      return {key,vrm,bones,height,scale,sign:v0?-1:1};
+    }catch(err){VRMUtils.deepDispose(gltf.scene);throw err}
+  }
+
+  // Share any pending load between prefetch and user clicks. Drop failed entries for retry.
+  const presets=new Map();
+  function builtIn(key){
+    if(!presets.has(key)){
+      const data=key==='studio'?Promise.resolve(decodeRig(window.C3Avatar)):sakuradaData();
+      const rig=data.then(bytes=>prepareRig(bytes,key)).catch(err=>{presets.delete(key);throw err});
+      presets.set(key,rig);
+    }
+    return presets.get(key);
+  }
+  const avatarButtons=all('[data-avatar]');
+  let request=0;
+  function showRig(next,file){
+    const old=person;
+    if(old)scene.remove(old.vrm.scene);
+    person=next;
+    scene.add(next.vrm.scene);
+    floor.scale.setScalar(next.height/1.72);
+    // Keep manually orbited views as well as the three standard camera presets.
+    if(old&&!view){
+      const factor=next.height/old.height;
+      camera.position.sub(controls.target).multiplyScalar(factor);
+      controls.target.y*=factor;
+      camera.position.add(controls.target);
+      controls.minDistance=next.height*.62;controls.maxDistance=next.height*5.2;
+    }
+    paint(audio.paused?position:audio.currentTime,true);
+    if(view)preset(view);else controls.update();
+    if(old&&!old.key)VRMUtils.deepDispose(old.vrm.scene);
+    for(const b of avatarButtons)pressed(b,b.dataset.avatar===next.key);
+    $('name').hidden=!file;
+    $('name').textContent=file?file.name:'';
+    $('restore').hidden=!file;
+    $('dancer').setAttribute('aria-label',(file?file.name:next.key==='studio'?'Studio':'Sakurada')+' · 3D dancer. Drag to rotate.');
+  }
+  async function selectAvatar(key,file=null){
+    if(file&&!file.name.toLowerCase().endsWith('.vrm')){notice('Choose a .vrm avatar file.');return}
+    const ticket=++request;
+    notice('');
+    for(const b of avatarButtons)b.setAttribute('aria-busy',String(b.dataset.avatar===key&&key!==person?.key));
+    $('loader').hidden=!!person;
+    try{
+      if(!file&&person?.key===key)return;
+      const next=file?await prepareRig(await file.arrayBuffer(),null):await builtIn(key);
+      if(ticket!==request){if(file)VRMUtils.deepDispose(next.vrm.scene);return}
+      showRig(next,file);
     }catch(err){
       if(ticket!==request)return;
-      if(initial)throw err;
-      notice('Couldn’t open this avatar. Choose a VRM file with an embedded humanoid rig.');
-    }finally{if(ticket===request)$('loader').hidden=true}
+      if(!person)throw err;
+      notice(file?'Couldn’t open this avatar. Choose a VRM file with an embedded humanoid rig.':
+        'Couldn’t load this dancer. Select the portrait to retry.');
+    }finally{
+      if(ticket===request){
+        $('loader').hidden=true;
+        for(const b of avatarButtons)b.removeAttribute('aria-busy');
+      }
+    }
   }
-  $('avatar').onclick=$('import').onclick=()=>$('vrmInput').click();
-  $('vrmInput').onchange=e=>{const f=e.target.files[0];if(f)loadAvatar(f);e.target.value=''};
-  $('restore').onclick=()=>loadAvatar();
+  const useFile=file=>{if(file&&person)selectAvatar(null,file)};
+  $('import').onclick=()=>$('vrmInput').click();
+  $('vrmInput').onchange=e=>{useFile(e.target.files[0]);e.target.value=''};
+  $('restore').onclick=()=>selectAvatar('studio');
+  await selectAvatar('studio');
+  window.C3Avatar=null;
+  $('import').disabled=false;
+  for(const b of avatarButtons){
+    b.disabled=false;
+    b.onclick=()=>selectAvatar(b.dataset.avatar);
+  }
   document.addEventListener('dragover',e=>{e.preventDefault();$('drop').hidden=false});
   document.addEventListener('dragleave',e=>{if(!e.relatedTarget)$('drop').hidden=true});
-  document.addEventListener('drop',e=>{e.preventDefault();$('drop').hidden=true;const f=e.dataTransfer.files[0];if(f)loadAvatar(f)});
-  await loadAvatar();
+  document.addEventListener('drop',e=>{e.preventDefault();$('drop').hidden=true;useFile(e.dataTransfer.files[0])});
+
+  // Preload on local runs and desktops. Touch users fetch the model on demand.
+  const warm=()=>builtIn('sakurada').catch(()=>{});
+  if(location.protocol==='file:'||(matchMedia('(pointer:fine)').matches&&!navigator.connection?.saveData)){
+    if(window.requestIdleCallback)window.requestIdleCallback(warm,{timeout:2200});
+    else setTimeout(warm,700);
+  }
 })().catch(err=>{
   console.error(err.message);
   const status=document.getElementById('loader');status.hidden=false;
