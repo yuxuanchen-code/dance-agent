@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avatar studio · Dance Agent</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header class="site-head"><div class="bar">
+  <a class="brand" href="index.html" aria-label="Dance Agent home"><svg width="35" height="34" viewBox="0 0 36 34" fill="none" aria-hidden="true"><g stroke-linecap="round" stroke-width="4.5" transform="translate(5 0) skewX(-14)"><path d="M3 14v7M10 7v20M17 4v20M24 11v18M31 13v7" stroke="currentColor"/></g></svg>Dance Agent</a>
+  <nav aria-label="Workspace">
+    <a href="studio.html" data-nav="studio" aria-current="page"><span data-icon="cube"></span>Avatar studio</a>
+    <a href="index.html" data-view="featured" ><span data-icon="compare"></span>Compare</a>
+    <a href="index.html#results" data-view="all" aria-pressed="false"><span data-icon="chart"></span>Results</a>
+  </nav>
+  <div class="tools">
+    <button class="btn plain" id="help" aria-label="Studio guide"><span data-icon="help"></span>Studio guide</button>
+    <button class="btn primary" id="import"><span data-icon="upload"></span>Import avatar</button>
+    <input id="vrmInput" type="file" hidden accept=".vrm">
+  </div>
+</div></header>
+<main>
+  <div class="intro">
+    <div><div class="metadata" id="meta"></div><h1 id="heading">Sharp accents</h1></div>
+    <div class="seg" id="angles" aria-label="Camera view">
+      <button data-camera="front" aria-pressed="true"><span data-icon="camera"></span>Front</button>
+      <button data-camera="angle" aria-pressed="false">45°</button>
+      <button data-camera="close" aria-pressed="false">Close-up</button>
+    </div>
+  </div>
+  <div class="studio">
+    <section id="player" aria-label="Dance preview">
+      <div id="viewport">
+        <canvas id="dancer" aria-label="3D dancer. Drag to rotate or scroll to zoom."></canvas>
+        <div class="hint"><span data-icon="orbit"></span>Drag to rotate</div>
+        <div id="source" hidden></div>
+        <div id="loader" role="status">Loading avatar…</div>
+        <div id="drop" hidden><span data-icon="upload" data-size="26"></span>Drop a VRM avatar here</div>
+      </div>
+     <div class="transport">
+       <button class="play" id="play" title="Play or pause (Space)" aria-label="Play" data-icon="play"></button>
+       <button id="rewind" title="Play from the start" aria-label="Play from the start"><span data-icon="replay"></span><span>From start</span></button>
+       <span id="time">0.0s</span>
+       <div class="scrub"><canvas id="wave"></canvas><input type="range" aria-label="Playback position in seconds" min="0" max="20" value="0" step="0.01" id="timeRange"></div>
+       <span class="duration">20s</span>
+       <button id="speed" title="Playback speed">1×</button>
+       <button id="mute" title="Mute" aria-label="Mute" data-icon="sound"></button>
+       <button id="expand" title="Expand player" aria-label="Expand player" data-icon="expand"></button>
+     </div>
+   </section>
+
+    <aside>
+      <section>
+        <h2>Track</h2>
+        <div class="tracks" id="tracks">
+          <button data-group="E08"><b>E08</b>Energy</button>
+          <button data-group="E10"><b>E10</b>Style</button>
+          <button data-group="E01"><b>E01</b>Body</button>
+        </div>
+        <div class="row"><h2>Choreography</h2><span id="variants"></span></div>
+        <div id="choices"></div>
+        <div id="prompt" aria-live="polite"><span data-icon="spark" data-size="18"></span><p id="instruction"></p></div>
+      </section>
+      <section class="avatarCard">
+        <div class="row"><h2>Avatar</h2><button id="restore" hidden><span data-icon="reset" data-size="15"></span>Restore default</button></div>
+        <button id="avatar" title="Choose a VRM avatar">
+          <span id="portrait"><img src="studio-data/avatar.png" alt=""><span data-icon="profile" data-size="22" hidden></span></span>
+          <span class="file"><strong id="name">Studio dancer</strong><span>Choose a .vrm file</span></span><span data-icon="upload"></span>
+        </button>
+        <p id="warning" role="alert" hidden></p>
+      </section>
+    </aside>
+  </div>
+  <div class="below">
+    <label><input id="debugSegmentsToggle" type="checkbox" role="switch">Show motion source</label>
+    <span id="legend" hidden><i></i>Retrieved<i></i>Generated</span>
+  </div>
+</main>
+<audio id="music" preload="auto" loop></audio>
+<dialog id="panel" aria-labelledby="panelTitle">
+  <div class="panelhead"><h2 id="panelTitle">Studio guide</h2><button class="icon" id="close" title="Close" aria-label="Close" data-icon="close"></button></div>
+  <div class="dialogBody">
+    <h3>Try a different performance</h3>
+    <p>Play E08 and switch between Sharp accents and Relaxed hip-hop. The music keeps playing so you can compare both dances at the same beat.</p>
+    <h3>Change the dancer</h3>
+    <p>Drop a VRM file on the stage or choose Import avatar. The model loads in your browser. Restore default brings the original dancer back.</p>
+    <h3>Explore the motion</h3>
+    <p>Drag to rotate, scroll to zoom and double-click to return to the front view. Press Space to play or pause. Use the left and right arrow keys to move one second at a time.</p>
+    <p>Show motion source marks the clips selected by the agent and the transitions generated by EDGE.</p>
+  </div>
+</dialog>
+<script src="icons.js"></script>
+<script src="studio-data/motions.js"></script>
+<script src="studio-data/waves.js"></script>
+<script src="studio-data/orbit.js"></script>
+<script src="lib/modules.js"></script>
+<script src="lib/avatar.js"></script>
+<script src="studio.js"></script>
+</body></html>

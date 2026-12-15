@@ -1,0 +1,12 @@
+# Dance Agent study materials
+
+## Music and movement
+
+- The evaluation uses 20-second music excerpts from [FineDance](https://github.com/li-ronghui/FineDance), Ronghui Li et al., *FineDance: A Fine-grained Choreography Dataset for 3D Full Body Dance Generation*, ICCV 2023. The [FineDance license](https://github.com/li-ronghui/FineDance/blob/main/LICENSE) covers the source material.
+- The fixed routine uses [AIST++](https://google.github.io/aistplusplus_dataset/) motion annotations by Google LLC, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See Ruilong Li et al., *AI Choreographer: Music Conditioned 3D Dance Generation with AIST++*, ICCV 2021. We excerpted, resampled and retargeted the motion. See the [source frames](scoring/baseline_A.json) and [motion processing notes](stage/TRACKS.md).
+- We used the [AIST Dance Video Database](https://aistdancedb.ongaaccel.jp/). Shuhei Tsuchida, Satoru Fukayama, Masahiro Hamasaki and Masataka Goto, *AIST Dance Video Database: Multi-genre, Multi-dancer, and Multi-camera Database for Dance Information Processing*, ISMIR 2019.
+- The planner retrieves AtomicDance phrases using Qwen3 embeddings and motion features. [EDGE](https://edge-dance.github.io/) completes the transitions.
+
+## Viewer
+
+The default avatar is VRM1_Constraint_Twist_Sample v1.0.1, © 2022 pixiv Inc. The file contains its [VRM 1.0 permissions](https://vrm.dev/licenses/1.0/). The viewer uses [Three.js](https://github.com/mrdoob/three.js), [three-vrm](https://github.com/pixiv/three-vrm) and [Inter](lib/LICENSE-Inter.txt).

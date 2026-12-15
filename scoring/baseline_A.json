@@ -1,0 +1,24 @@
+{
+  "edition": "House",
+  "condition": "A",
+  "style": "House",
+  "origin_id": "E15",
+  "motion_id": "E15_A",
+  "source": "gHO_sFM_cAll_d20_mHO1_ch09.pkl",
+  "source_sha256": "41657bb7f26ca007bdd4b3259e69c11b649302383d49f45b7ced9d2034b3cc13",
+  "source_frames": [
+    60,
+    1260,
+    2
+  ],
+  "source_fps": 60,
+  "output_fps": 30,
+  "frames": 600,
+  "up_axis": "z",
+  "joint_count": 24,
+  "floor_offset_m": 0.9451311504840851,
+  "audio": "Each FineDance case keeps its original 10\u201330 s music.",
+  "selection": "We scored 16 routines on the test tracks, then selected E15 for its low hit rate, high jerk and high foot slide.",
+  "track_sha256": "1c8723d03a4d2ce8cfe5d23b254a5fe82321be7f77d3f4624c063147103862f8",
+  "vrm_max_fk_error_mm": 0.009271
+}

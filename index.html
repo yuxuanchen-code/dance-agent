@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare · Dance Agent</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="design.css">
+</head>
+<body>
+<header class="site-head"><div class="bar">
+  <a class="brand" href="index.html" aria-label="Dance Agent home"><svg width="35" height="34" viewBox="0 0 36 34" fill="none" aria-hidden="true"><g stroke-linecap="round" stroke-width="4.5" transform="translate(5 0) skewX(-14)"><path d="M3 14v7M10 7v20M17 4v20M24 11v18M31 13v7" stroke="currentColor"/></g></svg>Dance Agent</a>
+  <nav aria-label="Workspace">
+    <a href="studio.html" data-nav="studio"><span data-icon="cube"></span>Avatar studio</a>
+    <a href="index.html" data-view="featured" aria-current="page" aria-pressed="true"><span data-icon="compare"></span>Compare</a>
+    <a href="index.html#results" data-view="all" aria-pressed="false"><span data-icon="chart"></span>Results</a>
+  </nav>
+  <div class="tools"><button class="btn plain" id="help" aria-label="Scoring guide"><span data-icon="help"></span>Scoring guide</button><button class="btn primary" id="export"><span data-icon="download"></span>Export</button></div>
+</div></header>
+<main id="featured">
+  <aside><div class="sideTop"><h2>Playlist</h2><span>10 tracks</span></div>
+    <div class="playlist" id="playlist"></div>
+    
+  </aside>
+  <div class="main">
+   <div class="intro">
+    <div><div class="metadata" id="meta"></div><h1 id="heading"></h1></div>
+    <div class="navbuttons"><button id="prev" class="icon" title="Previous track" aria-label="Previous track" data-icon="left"></button><span id="position"></span><button id="next" class="icon" title="Next track" aria-label="Next track" data-icon="right"></button></div>
+   </div>
+   <div id="actionsPrompt"></div>
+   <div class="actions">
+     <div class="seg" id="layout"><button data-layout="switch" aria-pressed="true">Style prompts</button><button data-layout="base" aria-pressed="false">Methods</button></div>
+     <div class="seg" id="render"><button data-mode="vrm" aria-pressed="true"><span data-icon="cube"></span>Avatars</button><button data-mode="video" aria-pressed="false"><span data-icon="film"></span>Skeletons</button></div>
+   </div>
+   <section id="player" class="player raw" aria-label="Synchronized playback">
+     <div class="stages" id="stages">
+       <div id="scenes"></div>
+       <canvas id="skeletons" aria-label="Three synchronized 24-joint skeletons"></canvas>
+       <canvas id="avatars" aria-label="Three synchronized avatars"></canvas>
+       <div id="legends"></div>
+       <div id="load" role="status" hidden></div>
+     </div>
+     <div class="transport">
+       <button class="play" id="play" title="Play or pause (Space)" aria-label="Play" data-icon="play"></button>
+       <button id="rewind" title="Play from the start" aria-label="Play from the start"><span data-icon="replay"></span><span>From start</span></button>
+       <span id="time">0.0s</span>
+       <div class="scrub"><canvas id="wave"></canvas><input type="range" aria-label="Playback position in seconds" min="0" max="20" value="0" step="0.01" id="timeRange"></div>
+       <span class="duration">20s</span>
+       <button id="speed" title="Playback speed">1×</button>
+       <button id="mute" title="Mute" aria-label="Mute" data-icon="sound"></button>
+       <button id="expand" title="Expand player" aria-label="Expand player" data-icon="expand"></button>
+     </div>
+   </section>
+   <p class="infoLine" id="note" role="status" hidden></p>
+   <div class="insight"><div id="finding"></div><button class="cue" id="cue" aria-pressed="false"></button></div>
+   <section class="dataCard">
+    <div class="head"><h2>Performance metrics</h2><button class="btn" id="rate"><span data-icon="star"></span>Rate performances</button></div>
+    <div class="inset" id="cardScores"></div>
+    <div class="stripTop"><h3>Motion timeline</h3><div class="keys"><span><i class="event"></i>Beat</span><span><i class="hit"></i>Matched accent</span><span><i class="miss"></i>Unmatched</span><span><i></i>Retrieved</span><span><i class="empty"></i>Generated</span></div></div>
+    <div id="intervals"></div>
+    <div class="endline"><a id="clipCsv" download>Save CSV <span data-icon="download"></span></a></div>
+   </section>
+  </div>
+</main>
+<main id="all" hidden>
+  <div class="intro"><div><div class="metadata">FineDance · 20 seconds per track</div><h1>Evaluation results</h1></div><a class="btn" href="data/all.csv" download="DanceAgent_all.csv"><span data-icon="download"></span>Download all</a></div>
+  <section class="dataCard" id="summary">
+    <div class="head scopeHead"><h2>Mean scores</h2><div class="seg" id="scope" aria-label="Evaluation set">
+      <button data-scope="show" aria-pressed="false">10 featured</button>
+      <button data-scope="full" aria-pressed="true">All 15 tracks</button>
+    </div></div><div id="meanResults"></div>
+  </section>
+  <section class="dataCard"><div class="head"><h2>Track scores <small id="count"></small></h2><div class="filters">
+    <select aria-label="Filter by seed" id="seed"><option value="">All seeds</option><option>42</option><option>43</option></select>
+    <select aria-label="Filter by method" id="condition"><option value="">All methods</option><option>A</option><option>B</option><option>C1</option><option>C2</option></select>
+    <select aria-label="Filter by track" id="song"><option value="">All tracks</option></select>
+  </div></div><div class="inset" id="details"></div></section>
+</main>
+<footer>Dance Agent &nbsp; / &nbsp; FineDance music &nbsp; · &nbsp; AtomicDance motion library &nbsp; · &nbsp; EDGE transitions</footer>
+<dialog id="panel" aria-labelledby="panelTitle"><div class="panelhead"><h2 id="panelTitle"></h2><button id="close" class="icon" title="Close" aria-label="Close" data-icon="close"></button></div><div id="body"></div></dialog>
+<script src="icons.js"></script>
+<script src="data/page.js"></script>
+<script src="stage/skeletons.js"></script>
+<script src="skeleton.js"></script>
+<script src="stage.js"></script>
+<script src="app.js"></script>
+</body></html>

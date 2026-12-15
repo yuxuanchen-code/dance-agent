@@ -1,0 +1,367 @@
+{
+  "name": "c3_eval_15tracks_20s",
+  "clip_duration_s": 20.0,
+  "fps": 30,
+  "total_frames": 600,
+  "seeds": [
+    42,
+    43
+  ],
+  "cases": [
+    {
+      "id": "E01",
+      "track": "FineDance_098_Hiphop",
+      "source_dataset": "FineDance_official_test",
+      "source_id": "098",
+      "source_genre": "Hiphop",
+      "source_audio": "data/finedance/music_wav/098.wav",
+      "source_start_s": 10.0,
+      "source_end_s": 30.0,
+      "audio": "audio/E01.wav",
+      "audio_sha256": "27ded2cc7ad5da4bd5c1e53d2a6f7686823a4def6be8be574c3ca686804be982",
+      "sample_rate": 44100,
+      "source_bpm": 101.33,
+      "category": "genre",
+      "prompts": {
+        "C1": {
+          "genre": "Hiphop",
+          "style_axis": "genre",
+          "text": "跳 Hip-Hop，突出身体律动。"
+        }
+      },
+      "expected_audio_genre": "Hiphop"
+    },
+    {
+      "id": "E02",
+      "track": "FineDance_161_Popping",
+      "source_dataset": "FineDance_official_test",
+      "source_id": "161",
+      "source_genre": "Popping",
+      "source_audio": "data/finedance/music_wav/161.wav",
+      "source_start_s": 10.0,
+      "source_end_s": 30.0,
+      "audio": "audio/E02.wav",
+      "audio_sha256": "2493985f50d0c38c35b5fc9d056ec14e1f94fde3a7c7b42581550737626fe4e6",
+      "sample_rate": 44100,
+      "source_bpm": 136.0,
+      "category": "genre",
+      "prompts": {
+        "C1": {
+          "genre": "Popping",
+          "style_axis": "genre",
+          "text": "跳 Popping，突出短促重音。"
+        }
+      },
+      "expected_audio_genre": "Popping"
+    },
+    {
+      "id": "E03",
+      "track": "FineDance_065_Locking",
+      "source_dataset": "FineDance_official_test",
+      "source_id": "065",
+      "source_genre": "Locking",
+      "source_audio": "data/finedance/music_wav/065.wav",
+      "source_start_s": 10.0,
+      "source_end_s": 30.0,
+      "audio": "audio/E03.wav",
+      "audio_sha256": "464549b1cae879f4116118372b21b7aaacb997b973c16ae7798b77f629fa5dca",
+      "sample_rate": 44100,
+      "source_bpm": 126.05,
+      "category": "genre",
+      "prompts": {
+        "C1": {
+          "genre": "Locking",
+          "style_axis": "genre",
+          "text": "跳 Locking，动作干脆利落。"
+        }
+      },
+      "expected_audio_genre": "Locking"
+    },
+    {
+      "id": "E04",
+      "track": "FineDance_012_Jazz",
+      "source_dataset": "FineDance_official_test",
+      "source_id": "012",
+      "source_genre": "Jazz",
+      "source_audio": "data/finedance/music_wav/012.wav",
+      "source_start_s": 10.0,
+      "source_end_s": 30.0,
+      "audio": "audio/E04.wav",
+      "audio_sha256": "ceed308673a1cbe6d50d33b960c6b37f0fac13ec8968930a096c77ea8d406a59",
+      "sample_rate": 48000,
+      "source_bpm": 166.71,
+      "category": "genre",
+      "prompts": {
+        "C1": {
+          "genre": "Street Jazz",
+          "style_axis": "genre",
+          "text": "跳 Street Jazz，动作流畅舒展。"
+        }
+      },
+      "expected_audio_genre": "Jazz"
+    },
+    {
+      "id": "E05",
+      "track": "FineDance_063_Breaking",
+      "source_dataset": "FineDance_official_test",
+      "source_id": "063",
+      "source_genre": "Breaking",
+      "source_audio": "data/finedance/music_wav/063.wav",
+      "source_start_s": 10.0,
+      "source_end_s": 30.0,
+      "audio": "audio/E05.wav",
+      "audio_sha256": "c626ed719749c8a19c177d74eb9445ad4ca7bf6185539ca35a722851e0af72b5",
+      "sample_rate": 44100,
+      "source_bpm": 156.61,
+      "category": "genre",
+      "prompts": {
+        "C1": {
+          "genre": "Breaking",
+          "style_axis": "genre",
+          "text": "跳 Breaking，突出爆发力和节奏感。"
+        }
+      },
+      "expected_audio_genre": "Breaking"
+    },
+    {
+      "id": "E06",
+      "track": "FineDance_204_Urban",
+      "source_dataset": "FineDance_official_test",
+      "source_id": "204",
+      "source_genre": "Urban",
+      "source_audio": "data/finedance/music_wav/204.wav",
+      "source_start_s": 10.0,
+      "source_end_s": 30.0,
+      "audio": "audio/E06.wav",
+      "audio_sha256": "7a349728a792ca348e215c3b6f3769a6fdd9da70a568483bd484a0cc77862be1",
+      "sample_rate": 44100,
+      "source_bpm": 95.7,
+      "category": "genre",
+      "prompts": {
+        "C1": {
+          "genre": "House",
+          "style_axis": "genre",
+          "text": "跳 House，保持轻快连续的脚步律动。"
+        }
+      }
+    },
+    {
+      "id": "E07",
+      "track": "FineDance_211_Korean",
+      "source_dataset": "FineDance_official_test",
+      "source_id": "211",
+      "source_genre": "Korean",
+      "source_audio": "data/finedance/music_wav/211.wav",
+      "source_start_s": 10.0,
+      "source_end_s": 30.0,
+      "audio": "audio/E07.wav",
+      "audio_sha256": "81e33be7a84b85d1657a339472cd6116ad5e918b7ae2d2a7f09bf5ee24fdf832",
+      "sample_rate": 44100,
+      "source_bpm": 70.79,
+      "category": "genre",
+      "prompts": {
+        "C1": {
+          "genre": "Waacking",
+          "style_axis": "genre",
+          "text": "跳 Waacking，突出手臂节奏和利落停顿。"
+        }
+      }
+    },
+    {
+      "id": "E08",
+      "track": "FineDance_198_Hiphop",
+      "source_dataset": "FineDance_official_test",
+      "source_id": "198",
+      "source_genre": "Hiphop",
+      "source_audio": "data/finedance/music_wav/198.wav",
+      "source_start_s": 10.0,
+      "source_end_s": 30.0,
+      "audio": "audio/E08.wav",
+      "audio_sha256": "db98a3b6f6ac7126a78363404bfd6f6885b581d926ecd79bc86d024f9ca73076",
+      "sample_rate": 44100,
+      "source_bpm": 152.0,
+      "category": "texture_switch",
+      "prompts": {
+        "C1": {
+          "genre": "Hiphop",
+          "style_axis": "relaxed_small",
+          "text": "慵懒的 hip-hop，动作松弛，幅度小。"
+        },
+        "C2": {
+          "genre": null,
+          "style_axis": "crisp_large",
+          "text": "节拍更利落，幅度大，短促卡拍。"
+        }
+      }
+    },
+    {
+      "id": "E09",
+      "track": "FineDance_092_Popping",
+      "source_dataset": "FineDance_official_test",
+      "source_id": "092",
+      "source_genre": "Popping",
+      "source_audio": "data/finedance/music_wav/092.wav",
+      "source_start_s": 10.0,
+      "source_end_s": 30.0,
+      "audio": "audio/E09.wav",
+      "audio_sha256": "c75624ec055071b2a373dd757e1b9304ad006321c4ceb4b8e99f4af8be5da380",
+      "sample_rate": 44100,
+      "source_bpm": 114.84,
+      "category": "texture_switch",
+      "prompts": {
+        "C1": {
+          "genre": null,
+          "style_axis": "crisp_large",
+          "text": "节拍更利落，短促卡拍。"
+        },
+        "C2": {
+          "genre": null,
+          "style_axis": "relaxed_small",
+          "text": "动作松弛柔和，幅度小，保持连续律动。"
+        }
+      }
+    },
+    {
+      "id": "E10",
+      "track": "FineDance_132_Choreography",
+      "source_dataset": "FineDance_official_test",
+      "source_id": "132",
+      "source_genre": "Choreography",
+      "source_audio": "data/finedance/music_wav/132.wav",
+      "source_start_s": 10.0,
+      "source_end_s": 30.0,
+      "audio": "audio/E10.wav",
+      "audio_sha256": "ff247b2fd4cc93ef27443e6be9c71411a1e521cca02a93d78dae17ebd1b72aac",
+      "sample_rate": 44100,
+      "source_bpm": 136.0,
+      "category": "genre_switch",
+      "prompts": {
+        "C1": {
+          "genre": "Hiphop",
+          "style_axis": "genre",
+          "text": "跳 Hip-Hop，突出身体律动。"
+        },
+        "C2": {
+          "genre": "Popping",
+          "style_axis": "genre",
+          "text": "跳 Popping，突出短促重音。"
+        }
+      }
+    },
+    {
+      "id": "E11",
+      "track": "FineDance_193_Korean",
+      "source_dataset": "FineDance_official_test",
+      "source_id": "193",
+      "source_genre": "Korean",
+      "source_audio": "data/finedance/music_wav/193.wav",
+      "source_start_s": 10.0,
+      "source_end_s": 30.0,
+      "audio": "audio/E11.wav",
+      "audio_sha256": "5698f04a00a498b29ada9ef91ef5686a6ab7e5c1f4d3c7d52194b311a3bf1f66",
+      "sample_rate": 44100,
+      "source_bpm": 99.38,
+      "category": "genre_switch",
+      "prompts": {
+        "C1": {
+          "genre": "Popping",
+          "style_axis": "genre",
+          "text": "跳 Popping，突出短促重音。"
+        },
+        "C2": {
+          "genre": "Hiphop",
+          "style_axis": "genre",
+          "text": "跳 Hip-Hop，突出身体律动。"
+        }
+      }
+    },
+    {
+      "id": "E12",
+      "track": "FineDance_179_Korean",
+      "source_dataset": "FineDance_official_test",
+      "source_id": "179",
+      "source_genre": "Korean",
+      "source_audio": "data/finedance/music_wav/179.wav",
+      "source_start_s": 10.0,
+      "source_end_s": 30.0,
+      "audio": "audio/E12.wav",
+      "audio_sha256": "ef3a95e46f9b36273ae5d44430baaef8e1c63076bd6f6410d87ee71c26a8c452",
+      "sample_rate": 44100,
+      "source_bpm": 90.67,
+      "category": "texture",
+      "prompts": {
+        "C1": {
+          "genre": null,
+          "style_axis": "crisp_large",
+          "text": "动作舒展，幅度大，有力量感。"
+        }
+      }
+    },
+    {
+      "id": "E13",
+      "track": "FineDance_143_Dai",
+      "source_dataset": "FineDance_official_test",
+      "source_id": "143",
+      "source_genre": "Dai",
+      "source_audio": "data/finedance/music_wav/143.wav",
+      "source_start_s": 10.0,
+      "source_end_s": 30.0,
+      "audio": "audio/E13.wav",
+      "audio_sha256": "394c870a2ebae08968946a9ae56a8d0bfab9f4b2de56e536df8b55c679b56e9d",
+      "sample_rate": 44100,
+      "source_bpm": 86.13,
+      "category": "texture",
+      "prompts": {
+        "C1": {
+          "genre": null,
+          "style_axis": "relaxed_small",
+          "text": "动作轻快流畅，幅度小，节奏柔和。"
+        }
+      }
+    },
+    {
+      "id": "E14",
+      "track": "FineDance_036_HanTang",
+      "source_dataset": "FineDance_official_test",
+      "source_id": "036",
+      "source_genre": "HanTang",
+      "source_audio": "data/finedance/music_wav/036.wav",
+      "source_start_s": 10.0,
+      "source_end_s": 30.0,
+      "audio": "audio/E14.wav",
+      "audio_sha256": "7ed28d9cd9a274c5c2c38ff90de948baa58691ad4d61379acc5e389c09d4796e",
+      "sample_rate": 44100,
+      "source_bpm": 120.19,
+      "category": "texture",
+      "prompts": {
+        "C1": {
+          "genre": null,
+          "style_axis": "relaxed_small",
+          "text": "动作舒缓放松，重心稳定，流畅衔接。"
+        }
+      }
+    },
+    {
+      "id": "E15",
+      "track": "FineDance_137_Miao",
+      "source_dataset": "FineDance_official_test",
+      "source_id": "137",
+      "source_genre": "Miao",
+      "source_audio": "data/finedance/music_wav/137.wav",
+      "source_start_s": 10.0,
+      "source_end_s": 30.0,
+      "audio": "audio/E15.wav",
+      "audio_sha256": "7f1348ffe699e8d3e57b053a067ba20b0a3fcc5a79355e0014d02ab96db96cb2",
+      "sample_rate": 44100,
+      "source_bpm": 129.2,
+      "category": "texture",
+      "prompts": {
+        "C1": {
+          "genre": null,
+          "style_axis": "crisp_large",
+          "text": "节奏干脆利落，重拍处做短停和卡拍。"
+        }
+      }
+    }
+  ]
+}
