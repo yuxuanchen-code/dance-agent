@@ -3,9 +3,17 @@
 Run the commands from the [repository root](../README.md) with Python 3.12 and NumPy from [requirements.txt](../requirements.txt). No music download, GPU or network access is needed for the archived scores.
 
 ```bash
-python scoring/rescore.py
-python scoring/controls.py
+python scoring/verify_all.py
 ```
+
+The complete check exits with a nonzero status on failure. These commands also work individually.
+
+| Command | Scope |
+| --- | --- |
+| `python scoring/rescore.py` | Verify the House joints, score both seeds and reproduce Table 1. |
+| `python scoring/check_report.py` | Check 72 reported values independently and write `scoring/recomputed/checks.csv`. |
+| `python scoring/controls.py` | Print prompt, genre, body and retrieval results. |
+| `python scoring/sensitivity.py` | Reproduce the [16-routine comparison](../docs/sensitivity.md) and draw the chart. |
 
 ## Files and checks
 
@@ -20,13 +28,27 @@ python scoring/controls.py
 
 [rescore.py](rescore.py) checks all 30 A entries against the E15 joint checksum. It then calls [evaluate.py](evaluate.py) on each set of 49 motion files. The saved CSVs are comparison targets only. Numeric differences over 1e−9, changed labels, missing cases or duplicate rows fail verification.
 
-The default output is `scoring/recomputed/`. Pass `--out runs/check` to use another folder.
+The default output for `verify_all.py` and `rescore.py` is `scoring/recomputed/`. Pass `--out runs/check` to use another folder. The following files come from `rescore.py`.
 
 - `seed42/per_clip.csv` and `seed43/per_clip.csv` contain fresh scores. Each folder also has `summary.json` with condition means and paired changes.
 - `table1.json` reports equally weighted track means, BAS differences, the number of B wins over A, and fixed-frame and boundary diagnostics. It counts the identical A only once per track.
 - `verification.json` lists the row count and largest numerical difference per seed.
 
 To aggregate an existing complete run, use `python scoring/report.py --results scoring/recomputed`. The two subfolders must have all 49 rows each, including C2 on E08–E11. A subset can be scored with [the experiment scripts](../docs/experiments.md) but cannot supply Table 1.
+
+## How the 72 report checks work
+
+[check_report.py](check_report.py) implements the calculations separately from the scoring functions and does not read their output tables. It compares each measured value to the report at the displayed precision. Each row of `checks.csv` gives the section, quantity, expected and measured values, status and evidence. The same tracks contribute to multiple checks, so the number of checks does not measure sample size.
+
+| Evidence | Quantities | Examples |
+| --- | ---: | --- |
+| Final joints, beat events, prompts, masks and retrieval plans | 45 | The 15 Table 1 cells, timing comparisons, placement statistics, anchor error, E10 wrist separation and paired prompt effects |
+| Saved per-track body measurements | 22 | The 16 Table 2 cells and six leg-control checks |
+| Saved per-query retrieval records | 5 | Coverage and action-label hits by backend |
+
+For example, B uses 6.10 phrases on average and C1 uses 11.03. Their internal gaps average 1.53 s and 0.84 s, respectively. We average the gaps inside each sequence before averaging across sequences. Leading and trailing frames are excluded. The fixed shares are 50.84% and 49.59%. At E10 frame 282 (9.4 s) with seed 42, wrist separation rounds to 72 cm for C1 and 5 cm for C2.
+
+Use `python scoring/check_report.py --csv runs/audit.csv` for another destination. On its own the program returns 0 on success, 1 on a numerical mismatch and 2 on an invalid input or output. The last 27 values require a [fresh control experiment](../docs/experiments.md#body-cues-and-retrieval-ablation) to measure again from source. The CPU audit aggregates the saved records.
 
 ## Metric definitions
 
@@ -55,7 +77,7 @@ The scorer uses pelvis index 0 and foot indices 7, 10, 8 and 11. The supplementa
 
 - **Prompt change** averages the absolute speed difference between prompts with music and seed held constant. **Seed change** holds music and prompt constant and changes only the seed. The ratio compares 0.496 m/s with 0.125 m/s using unrounded values.
 - **Reach** is mean distance from the pelvis to the two wrists, hands, ankles and toes. It increases by 5.76 cm for the sharp prompts.
-- **Genre** checks the recorded labels of retrieved phrases on E10 and E11. These counts describe selection. They do not classify the generated transitions.
+- **Genre** checks the recorded labels of retrieved phrases on E10 and E11. These counts describe selection. Genre filtering is shared across the retrieval backends. These counts cannot isolate the contribution of the text embedding or classify the generated transitions.
 - **Body control and retrieval ablation** use archived [per-case measurements](../data/controls/action_control_summary.json) and [per-query measurements](../data/controls/retriever_ablation.json). The CPU command averages these records. To regenerate them from model outputs and a rebuilt index, follow the [control experiment instructions](../docs/experiments.md).
 
 The script [prepare_page.py](prepare_page.py) rebuilds the browser data files in place from the archived inputs. It is unnecessary for scoring. Keep the original demo data unchanged when evaluating a new run.

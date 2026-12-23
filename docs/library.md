@@ -4,11 +4,17 @@ Use this step for new B and C generations and for the retrieval ablation. The vi
 
 ## Build and validate
 
-Complete the [environment setup](setup.md) and obtain the [processed AtomicDance training files](setup.md#4-prepare-motion-and-evaluation-inputs). Run from the repository root in the EDGE environment.
+Complete the [environment setup](setup.md) and obtain the [processed AtomicDance training files](setup.md#4-prepare-motion-and-evaluation-inputs). Run from the repository root in the EDGE environment. Choose one of the two commands below.
+
+**First build.** This creates the index and checks all five fingerprints automatically.
 
 ```bash
-conda activate dance-edge
 python -m scripts.build_library
+```
+
+**Existing library.** If you already built the index, validate it without rewriting the files.
+
+```bash
 python -m scripts.build_library --check-only
 ```
 
@@ -45,7 +51,9 @@ python -m dance_agent --audio studio-data/audio/E08.wav \
   --seed 42 --plan-only --output-dir runs/plan-e08-c1
 ```
 
-Inspect `runs/plan-e08-c1/retrieval/plan.json` for scheduled clips, matched accent frames, text scores and blank intervals. Omit `--instruction` to get the music-only planner. The planner keeps the source playback speed, reserves at least 0.5 s between placements and at both ends, and caps the fixed share at 56%. Text can add up to 0.30 to placement scores. The hybrid retriever uses a weight of 0.60 for measured texture and amplitude features.
+Inspect `runs/plan-e08-c1/retrieval/plan.json` for scheduled clips, matched accent frames, text scores and blank intervals. Omit `--instruction` to get the music-only planner. The planner keeps the source playback speed, reserves at least 0.5 s between placements and at both ends, and caps the fixed share at 56%. Text can add up to 0.30 to placement scores.
+
+For a pure style request, the [hybrid retriever](../dance_agent/motion_retrieval/retriever.py) normally gives measured motion features a weight of 0.60 and the text similarity the remaining weight. If it detects an explicit pace, pause, beat or sequence of stages in such a request, it raises the feature weight to at least 0.88. Prompts about specific body parts and actions follow separate matching rules. All three retrieval backends use the same source-genre filter when a prompt names a recognized genre.
 
 The launcher defaults to the active Python for EDGE and music. Use `--edge-python` or `--music-python` to override them. For hybrid and embedding queries, `--text-python` takes priority over `DANCE_TEXT_PYTHON` and then the active Python. The encoder prefers `models/Qwen3-Embedding-0.6B/`. If absent, it requests `Qwen/Qwen3-Embedding-0.6B` at revision `97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3`. Caption vectors are cached under `cache/motion_retrieval/`.
 

@@ -11,9 +11,12 @@ The setup uses Python 3.10 and pins the main libraries in [edge.txt](../environm
 
 ## 1. Install EDGE and the audio feature extractor
 
+Start in a fresh shell. If you activated the CPU scoring environment with `source .venv/bin/activate`, run `deactivate` before switching to Conda. Create the two Conda environments once. On later visits, use the activation block in [step 2](#2-isolate-text-retrieval), then [verify the setup](#5-verify-and-continue).
+
 ```bash
 conda create -n dance-edge -c conda-forge python=3.10 pip ffmpeg libsndfile -y
 conda activate dance-edge
+python environment/check.py --media-only
 bash environment/checkout.sh
 python -m pip install pip==24.3.1 setuptools==75.8.0 wheel==0.45.1
 python -m pip install torch==2.4.0 torchvision==0.19.0 torchaudio==2.4.0 \
@@ -23,6 +26,8 @@ PYTORCH3D_NO_EXTENSION=1 python -m pip install --no-build-isolation ./repos/pyto
 python -m pip install --no-build-isolation --no-deps -e ./repos/jukebox -e ./repos/jukemirlib
 python -m pip check
 ```
+
+**Video encoding.** The media check runs `ffprobe` and checks the encoder list from `ffmpeg`. Both must be on the active shell's `PATH`. [Rendering](../dance_agent/smoke_common.py) uses the exact encoders `libx264` for H.264 video and `aac` for audio. If either is missing, select an FFmpeg build with both encoders in `dance-edge` and repeat `python environment/check.py --media-only`. This check needs no model downloads or GPU.
 
 [checkout.sh](../environment/checkout.sh) fetches the four [pinned revisions](../environment/revisions.tsv) into `repos/`. It keeps existing directories intact and checks the resulting files. If verification fails, inspect `git -C repos/NAME status` and move any conflicting checkout aside before retrying. The [three patches](../environment/patches/) enforce binary masks and restore fixed frames at the last EDGE step, set the jukemirlib model cache, and relax two outdated Jukebox dependency pins. The benchmark uses its own [overlapping-window sampler](../dance_agent/run_edge_retrieval_inpaint.py) with the EDGE model. Installing the local audio packages with `--no-deps` avoids fetching an unpinned Git dependency. Their dependencies are in the EDGE environment.
 
@@ -105,4 +110,4 @@ AtomicDance/atomic_aistpp/
 python environment/check.py
 ```
 
-This checks Git revisions, patched files, model hashes, the AtomicDance input layout, FFmpeg, both Python environments and CUDA visibility. It does not synthesize motion or check evaluation audio. Continue with [library preparation](library.md) to populate `data/atomicdance_train_curated/`, then [prepare the excerpts and run the evaluation](experiments.md).
+This checks Git revisions, patched files, model hashes, the AtomicDance input layout, FFmpeg encoders, ffprobe, both Python environments and CUDA visibility. It does not synthesize motion or check evaluation audio. [Build the motion library](library.md#build-and-validate) once. If you already built it, use `python -m scripts.build_library --check-only`. Continue with [one test track](experiments.md#generate-one-test-case) or [all 15 tracks](experiments.md#generate-and-score-all-tracks).

@@ -854,7 +854,7 @@
     "joint_count": 24,
     "floor_offset_m": 0.9451311504840851,
     "audio": "Each FineDance case keeps its original 10–30 s music.",
-    "selection": "按已知评分挑选的展示用固定动作，未用于原版正式基线。",
+    "selection": "We scored 16 routines on the test tracks, then selected E15 for its low hit rate, high jerk and high foot slide.",
     "track_sha256": "1c8723d03a4d2ce8cfe5d23b254a5fe82321be7f77d3f4624c063147103862f8",
     "vrm_max_fk_error_mm": 0.009271
   }

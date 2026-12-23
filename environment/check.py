@@ -54,9 +54,32 @@ def weights():
         require((ROOT / "models/Qwen3-Embedding-0.6B" / item).is_file(), f"Missing Qwen {item}.")
 
 
+def media():
+    """Check the exact encoders selected by the skeleton video renderer."""
+    encoders = set()
+    for name, flags in (("ffprobe", ["-version"]), ("ffmpeg", ["-hide_banner", "-encoders"])):
+        exe = shutil.which(name)
+        require(exe, f"Missing {name} on PATH. See docs/setup.md.")
+        try:
+            result = subprocess.run([exe, *flags], capture_output=True, text=True,
+                                    errors="replace", timeout=20)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            raise SystemExit(f"Setup check failed. Cannot run {name}. {exc}") from exc
+        require(result.returncode == 0, f"Cannot run {name}. {result.stderr.strip()}")
+        if name == "ffmpeg":
+            # A build can offer other H.264 or AAC encoders under different names.
+            for line in result.stdout.splitlines():
+                columns = line.split()
+                if len(columns) >= 2 and columns[0][0] in ("V", "A"):
+                    encoders.add((columns[0][0], columns[1]))
+    missing = [codec for kind, codec in (("V", "libx264"), ("A", "aac"))
+               if (kind, codec) not in encoders]
+    require(not missing, f"Missing FFmpeg encoders {', '.join(missing)}. See docs/setup.md.")
+    print("OK  ffprobe and FFmpeg encoders libx264 and aac")
+
+
 def runtime():
-    for name in ("ffmpeg", "ffprobe"):
-        require(shutil.which(name), f"Missing {name} on PATH.")
+    media()
     text = os.environ.get("DANCE_TEXT_PYTHON", "")
     require(text and Path(text).is_file() and os.access(text, os.X_OK),
             "Set DANCE_TEXT_PYTHON to the text environment's Python executable.")
@@ -102,12 +125,17 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--sources-only", action="store_true", help="Check revisions and patches only")
     group.add_argument("--weights-only", action="store_true", help="Check model files only")
+    group.add_argument("--media-only", action="store_true", help="Check FFmpeg encoders and ffprobe only")
     args = parser.parse_args()
-    if not args.weights_only:
+    if args.media_only:
+        media()
+    elif args.sources_only:
         sources()
-    if not args.sources_only:
+    elif args.weights_only:
         weights()
-    if not (args.sources_only or args.weights_only):
+    else:
+        sources()
+        weights()
         for filename in ("manifest.json", "normalizer.pt", "train/motion.npy", "train/labels.npy",
                          "train/music.npy", "train/names.json"):
             path = ROOT / "AtomicDance/atomic_aistpp" / filename

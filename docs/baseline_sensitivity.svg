@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="990" height="777" viewBox="0 0 990 777" role="img" aria-labelledby="title desc">
+<title id="title">Music-only B scores higher on BAS than 13 of 16 fixed routines</title>
+<desc id="desc">Mean Beat Alignment Score on the same 15 tracks. Positive differences favor B. Negative differences favor fixed playback.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="26" y="31" font-size="13" font-weight="700" fill="#047565" text-anchor="start">DANCE AGENT    /    BASELINE SENSITIVITY</text>
+<text x="26" y="69" font-size="26" font-weight="700" fill="#132e41" text-anchor="start">Music-only B scores higher on BAS than 13 of 16 fixed routines</text>
+<text x="26" y="99" font-size="17" font-weight="400" fill="#526777" text-anchor="start">Each routine replays on all 15 tracks. B averages 0.2728 across those tracks, using two seeds per track.</text>
+<rect x="26.00" y="117.00" width="938.00" height="1" rx="0" fill="#cedce1"/>
+<text x="26" y="147" font-size="14" font-weight="700" fill="#526777" text-anchor="start">ID</text>
+<text x="111" y="147" font-size="14" font-weight="700" fill="#526777" text-anchor="start">Fixed routine</text>
+<text x="369" y="147" font-size="14" font-weight="700" fill="#526777" text-anchor="end">BAS</text>
+<text x="964" y="147" font-size="14" font-weight="700" fill="#526777" text-anchor="end">B − fixed</text>
+<text x="523" y="147" font-size="14" font-weight="700" fill="#b44725" text-anchor="end">Fixed higher</text>
+<text x="547" y="147" font-size="14" font-weight="700" fill="#047565" text-anchor="start">B higher</text>
+<rect x="17.00" y="160.00" width="956.00" height="34" rx="4" fill="#f6f9fa"/>
+<rect x="17.00" y="228.00" width="956.00" height="34" rx="4" fill="#f6f9fa"/>
+<rect x="17.00" y="296.00" width="956.00" height="34" rx="4" fill="#f6f9fa"/>
+<rect x="17.00" y="364.00" width="956.00" height="34" rx="4" fill="#e7f2fa"/>
+<rect x="17.00" y="432.00" width="956.00" height="34" rx="4" fill="#f6f9fa"/>
+<rect x="17.00" y="500.00" width="956.00" height="34" rx="4" fill="#e7f2fa"/>
+<rect x="17.00" y="568.00" width="956.00" height="34" rx="4" fill="#f6f9fa"/>
+<rect x="17.00" y="636.00" width="956.00" height="34" rx="4" fill="#f6f9fa"/>
+<rect x="420.90" y="160.00" width="1.00" height="544" rx="0" fill="#d6e1e6"/>
+<text x="421.4" y="725" font-size="13" font-weight="400" fill="#526777" text-anchor="middle">-0.04</text>
+<rect x="534.50" y="160.00" width="1.00" height="544" rx="0" fill="#607985"/>
+<text x="535" y="725" font-size="13" font-weight="400" fill="#526777" text-anchor="middle">0</text>
+<rect x="648.10" y="160.00" width="1.00" height="544" rx="0" fill="#d6e1e6"/>
+<text x="648.6" y="725" font-size="13" font-weight="400" fill="#526777" text-anchor="middle">+0.04</text>
+<rect x="761.70" y="160.00" width="1.00" height="544" rx="0" fill="#d6e1e6"/>
+<text x="762.2" y="725" font-size="13" font-weight="400" fill="#526777" text-anchor="middle">+0.08</text>
+<text x="26" y="182" font-size="14" font-weight="700" fill="#526777" text-anchor="start">F07</text>
+<text x="111" y="182" font-size="15" font-weight="400" fill="#132e41" text-anchor="start">Locking</text>
+<text x="369" y="182" font-size="15" font-weight="400" fill="#132e41" text-anchor="end">0.1641</text>
+<rect x="535.00" y="171.00" width="308.82" height="12" rx="2" fill="#047565"/>
+<text x="964" y="182" font-size="15" font-weight="700" fill="#047565" text-anchor="end">+0.1087</text>
+<text x="26" y="216" font-size="14" font-weight="700" fill="#526777" text-anchor="start">F13</text>
+<text x="111" y="216" font-size="15" font-weight="400" fill="#132e41" text-anchor="start">Middle Hip-Hop</text>
+<text x="369" y="216" font-size="15" font-weight="400" fill="#132e41" text-anchor="end">0.2157</text>
+<rect x="535.00" y="205.00" width="162.18" height="12" rx="2" fill="#047565"/>
+<text x="964" y="216" font-size="15" font-weight="700" fill="#047565" text-anchor="end">+0.0571</text>
+<text x="26" y="250" font-size="14" font-weight="700" fill="#526777" text-anchor="start">F08</text>
+<text x="111" y="250" font-size="15" font-weight="400" fill="#132e41" text-anchor="start">Krump</text>
+<text x="369" y="250" font-size="15" font-weight="400" fill="#132e41" text-anchor="end">0.2175</text>
+<rect x="535.00" y="239.00" width="157.17" height="12" rx="2" fill="#047565"/>
+<text x="964" y="250" font-size="15" font-weight="700" fill="#047565" text-anchor="end">+0.0553</text>
+<text x="26" y="284" font-size="14" font-weight="700" fill="#526777" text-anchor="start">F11</text>
+<text x="111" y="284" font-size="15" font-weight="400" fill="#132e41" text-anchor="start">Waacking</text>
+<text x="369" y="284" font-size="15" font-weight="400" fill="#132e41" text-anchor="end">0.2197</text>
+<rect x="535.00" y="273.00" width="150.83" height="12" rx="2" fill="#047565"/>
+<text x="964" y="284" font-size="15" font-weight="700" fill="#047565" text-anchor="end">+0.0531</text>
+<text x="26" y="318" font-size="14" font-weight="700" fill="#526777" text-anchor="start">F04</text>
+<text x="111" y="318" font-size="15" font-weight="400" fill="#132e41" text-anchor="start">Middle Hip-Hop</text>
+<text x="369" y="318" font-size="15" font-weight="400" fill="#132e41" text-anchor="end">0.2225</text>
+<rect x="535.00" y="307.00" width="142.74" height="12" rx="2" fill="#047565"/>
+<text x="964" y="318" font-size="15" font-weight="700" fill="#047565" text-anchor="end">+0.0503</text>
+<text x="26" y="352" font-size="14" font-weight="700" fill="#526777" text-anchor="start">F06</text>
+<text x="111" y="352" font-size="15" font-weight="400" fill="#132e41" text-anchor="start">Popping</text>
+<text x="369" y="352" font-size="15" font-weight="400" fill="#132e41" text-anchor="end">0.2237</text>
+<rect x="535.00" y="341.00" width="139.42" height="12" rx="2" fill="#047565"/>
+<text x="964" y="352" font-size="15" font-weight="700" fill="#047565" text-anchor="end">+0.0491</text>
+<text x="26" y="386" font-size="14" font-weight="700" fill="#526777" text-anchor="start">House</text>
+<text x="111" y="386" font-size="15" font-weight="700" fill="#132e41" text-anchor="start">House (main A)</text>
+<text x="369" y="386" font-size="15" font-weight="700" fill="#132e41" text-anchor="end">0.2287</text>
+<rect x="535.00" y="375.00" width="125.17" height="12" rx="2" fill="#047565"/>
+<text x="964" y="386" font-size="15" font-weight="700" fill="#047565" text-anchor="end">+0.0441</text>
+<text x="26" y="420" font-size="14" font-weight="700" fill="#526777" text-anchor="start">F09</text>
+<text x="111" y="420" font-size="15" font-weight="400" fill="#132e41" text-anchor="start">Waacking</text>
+<text x="369" y="420" font-size="15" font-weight="400" fill="#132e41" text-anchor="end">0.2296</text>
+<rect x="535.00" y="409.00" width="122.65" height="12" rx="2" fill="#047565"/>
+<text x="964" y="420" font-size="15" font-weight="700" fill="#047565" text-anchor="end">+0.0432</text>
+<text x="26" y="454" font-size="14" font-weight="700" fill="#526777" text-anchor="start">F12</text>
+<text x="111" y="454" font-size="15" font-weight="400" fill="#132e41" text-anchor="start">Street Jazz</text>
+<text x="369" y="454" font-size="15" font-weight="400" fill="#132e41" text-anchor="end">0.2365</text>
+<rect x="535.00" y="443.00" width="103.05" height="12" rx="2" fill="#047565"/>
+<text x="964" y="454" font-size="15" font-weight="700" fill="#047565" text-anchor="end">+0.0363</text>
+<text x="26" y="488" font-size="14" font-weight="700" fill="#526777" text-anchor="start">F01</text>
+<text x="111" y="488" font-size="15" font-weight="400" fill="#132e41" text-anchor="start">Middle Hip-Hop</text>
+<text x="369" y="488" font-size="15" font-weight="400" fill="#132e41" text-anchor="end">0.2406</text>
+<rect x="535.00" y="477.00" width="91.36" height="12" rx="2" fill="#047565"/>
+<text x="964" y="488" font-size="15" font-weight="700" fill="#047565" text-anchor="end">+0.0322</text>
+<text x="26" y="522" font-size="14" font-weight="700" fill="#526777" text-anchor="start">HipHop</text>
+<text x="111" y="522" font-size="15" font-weight="700" fill="#132e41" text-anchor="start">LA-style Hip-Hop (earlier A)</text>
+<text x="369" y="522" font-size="15" font-weight="700" fill="#132e41" text-anchor="end">0.2477</text>
+<rect x="535.00" y="511.00" width="71.38" height="12" rx="2" fill="#047565"/>
+<text x="964" y="522" font-size="15" font-weight="700" fill="#047565" text-anchor="end">+0.0251</text>
+<text x="26" y="556" font-size="14" font-weight="700" fill="#526777" text-anchor="start">F02</text>
+<text x="111" y="556" font-size="15" font-weight="400" fill="#132e41" text-anchor="start">House</text>
+<text x="369" y="556" font-size="15" font-weight="400" fill="#132e41" text-anchor="end">0.2486</text>
+<rect x="535.00" y="545.00" width="68.76" height="12" rx="2" fill="#047565"/>
+<text x="964" y="556" font-size="15" font-weight="700" fill="#047565" text-anchor="end">+0.0242</text>
+<text x="26" y="590" font-size="14" font-weight="700" fill="#526777" text-anchor="start">F03</text>
+<text x="111" y="590" font-size="15" font-weight="400" fill="#132e41" text-anchor="start">Waacking</text>
+<text x="369" y="590" font-size="15" font-weight="400" fill="#132e41" text-anchor="end">0.2508</text>
+<rect x="535.00" y="579.00" width="62.49" height="12" rx="2" fill="#047565"/>
+<text x="964" y="590" font-size="15" font-weight="700" fill="#047565" text-anchor="end">+0.0220</text>
+<text x="26" y="624" font-size="14" font-weight="700" fill="#526777" text-anchor="start">F05</text>
+<text x="111" y="624" font-size="15" font-weight="400" fill="#132e41" text-anchor="start">Waacking</text>
+<text x="369" y="624" font-size="15" font-weight="400" fill="#132e41" text-anchor="end">0.2834</text>
+<rect x="504.79" y="613.00" width="30.21" height="12" rx="2" fill="#b44725"/>
+<text x="964" y="624" font-size="15" font-weight="700" fill="#b44725" text-anchor="end">-0.0106</text>
+<text x="26" y="658" font-size="14" font-weight="700" fill="#526777" text-anchor="start">F10</text>
+<text x="111" y="658" font-size="15" font-weight="400" fill="#132e41" text-anchor="start">Breaking</text>
+<text x="369" y="658" font-size="15" font-weight="400" fill="#132e41" text-anchor="end">0.3035</text>
+<rect x="447.86" y="647.00" width="87.14" height="12" rx="2" fill="#b44725"/>
+<text x="964" y="658" font-size="15" font-weight="700" fill="#b44725" text-anchor="end">-0.0307</text>
+<text x="26" y="692" font-size="14" font-weight="700" fill="#526777" text-anchor="start">F14</text>
+<text x="111" y="692" font-size="15" font-weight="400" fill="#132e41" text-anchor="start">Breaking</text>
+<text x="369" y="692" font-size="15" font-weight="400" fill="#132e41" text-anchor="end">0.3060</text>
+<rect x="440.59" y="681.00" width="94.41" height="12" rx="2" fill="#b44725"/>
+<text x="964" y="692" font-size="15" font-weight="700" fill="#b44725" text-anchor="end">-0.0332</text>
+<text x="26" y="758" font-size="14" font-weight="400" fill="#526777" text-anchor="start">The highlighted rows show the main House baseline and the earlier Hip-Hop baseline. Differences use unrounded means.</text>
+</g>
+</svg>
