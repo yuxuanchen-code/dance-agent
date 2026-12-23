@@ -1,0 +1,573 @@
+{
+  "seed": 42,
+  "cases": [
+    "E01",
+    "E08",
+    "E10"
+  ],
+  "per_case": {
+    "E01": {
+      "baseline_B": {
+        "n_segments": 6,
+        "text_matched_segments": null,
+        "text_fallback_segments": null,
+        "target_caption_hit_rate": null,
+        "avoid_caption_rate": null,
+        "full": {
+          "arm_speed_m_s": 1.4768,
+          "leg_speed_m_s": 0.9219,
+          "arm_leg_ratio": 1.602,
+          "wrist_span_m": 0.5862,
+          "torso_yaw_deg_s": 80.64
+        },
+        "fixed": {
+          "arm_speed_m_s": 1.5875,
+          "leg_speed_m_s": 1.0737,
+          "arm_leg_ratio": 1.479,
+          "wrist_span_m": 0.5835,
+          "torso_yaw_deg_s": 93.19
+        },
+        "edge_gap": {
+          "arm_speed_m_s": 1.3358,
+          "leg_speed_m_s": 0.7376,
+          "arm_leg_ratio": 1.811,
+          "wrist_span_m": 0.5894,
+          "torso_yaw_deg_s": 66.59
+        }
+      },
+      "no_leg": {
+        "n_segments": 10,
+        "text_matched_segments": 10,
+        "text_fallback_segments": 0,
+        "target_caption_hit_rate": 1.0,
+        "avoid_caption_rate": 0.0,
+        "full": {
+          "arm_speed_m_s": 1.5423,
+          "leg_speed_m_s": 0.7921,
+          "arm_leg_ratio": 1.947,
+          "wrist_span_m": 0.7694,
+          "torso_yaw_deg_s": 81.3
+        },
+        "fixed": {
+          "arm_speed_m_s": 1.1307,
+          "leg_speed_m_s": 0.6005,
+          "arm_leg_ratio": 1.883,
+          "wrist_span_m": 0.8278,
+          "torso_yaw_deg_s": 76.27
+        },
+        "edge_gap": {
+          "arm_speed_m_s": 2.0644,
+          "leg_speed_m_s": 1.0299,
+          "arm_leg_ratio": 2.004,
+          "wrist_span_m": 0.6995,
+          "torso_yaw_deg_s": 84.56
+        }
+      },
+      "leg_lift": {
+        "n_segments": 11,
+        "text_matched_segments": 11,
+        "text_fallback_segments": 0,
+        "target_caption_hit_rate": 0.909,
+        "avoid_caption_rate": null,
+        "full": {
+          "arm_speed_m_s": 1.0198,
+          "leg_speed_m_s": 0.7489,
+          "arm_leg_ratio": 1.362,
+          "wrist_span_m": 0.5876,
+          "torso_yaw_deg_s": 45.0
+        },
+        "fixed": {
+          "arm_speed_m_s": 0.457,
+          "leg_speed_m_s": 0.478,
+          "arm_leg_ratio": 0.956,
+          "wrist_span_m": 0.6021,
+          "torso_yaw_deg_s": 36.12
+        },
+        "edge_gap": {
+          "arm_speed_m_s": 1.5008,
+          "leg_speed_m_s": 0.9819,
+          "arm_leg_ratio": 1.528,
+          "wrist_span_m": 0.5758,
+          "torso_yaw_deg_s": 52.41
+        }
+      },
+      "arm_open": {
+        "n_segments": 7,
+        "text_matched_segments": 6,
+        "text_fallback_segments": 1,
+        "target_caption_hit_rate": 1.0,
+        "avoid_caption_rate": null,
+        "full": {
+          "arm_speed_m_s": 0.9989,
+          "leg_speed_m_s": 0.3916,
+          "arm_leg_ratio": 2.551,
+          "wrist_span_m": 0.6641,
+          "torso_yaw_deg_s": 31.29
+        },
+        "fixed": {
+          "arm_speed_m_s": 0.4938,
+          "leg_speed_m_s": 0.1931,
+          "arm_leg_ratio": 2.557,
+          "wrist_span_m": 0.6835,
+          "torso_yaw_deg_s": 19.78
+        },
+        "edge_gap": {
+          "arm_speed_m_s": 1.2942,
+          "leg_speed_m_s": 0.5052,
+          "arm_leg_ratio": 2.562,
+          "wrist_span_m": 0.6532,
+          "torso_yaw_deg_s": 37.9
+        }
+      },
+      "torso_turn": {
+        "n_segments": 10,
+        "text_matched_segments": 10,
+        "text_fallback_segments": 0,
+        "target_caption_hit_rate": 1.0,
+        "avoid_caption_rate": null,
+        "full": {
+          "arm_speed_m_s": 2.2501,
+          "leg_speed_m_s": 1.2018,
+          "arm_leg_ratio": 1.872,
+          "wrist_span_m": 0.6926,
+          "torso_yaw_deg_s": 249.49
+        },
+        "fixed": {
+          "arm_speed_m_s": 2.2363,
+          "leg_speed_m_s": 1.1753,
+          "arm_leg_ratio": 1.903,
+          "wrist_span_m": 0.7742,
+          "torso_yaw_deg_s": 311.5
+        },
+        "edge_gap": {
+          "arm_speed_m_s": 2.2685,
+          "leg_speed_m_s": 1.2306,
+          "arm_leg_ratio": 1.843,
+          "wrist_span_m": 0.611,
+          "torso_yaw_deg_s": 185.28
+        }
+      }
+    },
+    "E08": {
+      "baseline_B": {
+        "n_segments": 6,
+        "text_matched_segments": null,
+        "text_fallback_segments": null,
+        "target_caption_hit_rate": null,
+        "avoid_caption_rate": null,
+        "full": {
+          "arm_speed_m_s": 1.8009,
+          "leg_speed_m_s": 1.2271,
+          "arm_leg_ratio": 1.468,
+          "wrist_span_m": 0.6906,
+          "torso_yaw_deg_s": 72.18
+        },
+        "fixed": {
+          "arm_speed_m_s": 1.6924,
+          "leg_speed_m_s": 1.3729,
+          "arm_leg_ratio": 1.233,
+          "wrist_span_m": 0.6348,
+          "torso_yaw_deg_s": 79.8
+        },
+        "edge_gap": {
+          "arm_speed_m_s": 1.9134,
+          "leg_speed_m_s": 1.0552,
+          "arm_leg_ratio": 1.813,
+          "wrist_span_m": 0.7527,
+          "torso_yaw_deg_s": 63.78
+        }
+      },
+      "no_leg": {
+        "n_segments": 9,
+        "text_matched_segments": 9,
+        "text_fallback_segments": 0,
+        "target_caption_hit_rate": 1.0,
+        "avoid_caption_rate": 0.222,
+        "full": {
+          "arm_speed_m_s": 1.2354,
+          "leg_speed_m_s": 0.6327,
+          "arm_leg_ratio": 1.953,
+          "wrist_span_m": 0.7875,
+          "torso_yaw_deg_s": 59.88
+        },
+        "fixed": {
+          "arm_speed_m_s": 0.6845,
+          "leg_speed_m_s": 0.3267,
+          "arm_leg_ratio": 2.095,
+          "wrist_span_m": 0.7987,
+          "torso_yaw_deg_s": 40.5
+        },
+        "edge_gap": {
+          "arm_speed_m_s": 1.8171,
+          "leg_speed_m_s": 0.9547,
+          "arm_leg_ratio": 1.903,
+          "wrist_span_m": 0.7762,
+          "torso_yaw_deg_s": 80.19
+        }
+      },
+      "leg_lift": {
+        "n_segments": 12,
+        "text_matched_segments": 12,
+        "text_fallback_segments": 0,
+        "target_caption_hit_rate": 1.0,
+        "avoid_caption_rate": null,
+        "full": {
+          "arm_speed_m_s": 1.677,
+          "leg_speed_m_s": 1.3219,
+          "arm_leg_ratio": 1.269,
+          "wrist_span_m": 0.7585,
+          "torso_yaw_deg_s": 55.15
+        },
+        "fixed": {
+          "arm_speed_m_s": 0.9028,
+          "leg_speed_m_s": 1.1696,
+          "arm_leg_ratio": 0.772,
+          "wrist_span_m": 0.7393,
+          "torso_yaw_deg_s": 47.26
+        },
+        "edge_gap": {
+          "arm_speed_m_s": 2.4402,
+          "leg_speed_m_s": 1.4886,
+          "arm_leg_ratio": 1.639,
+          "wrist_span_m": 0.7759,
+          "torso_yaw_deg_s": 62.57
+        }
+      },
+      "arm_open": {
+        "n_segments": 9,
+        "text_matched_segments": 9,
+        "text_fallback_segments": 0,
+        "target_caption_hit_rate": 1.0,
+        "avoid_caption_rate": null,
+        "full": {
+          "arm_speed_m_s": 1.6128,
+          "leg_speed_m_s": 0.9084,
+          "arm_leg_ratio": 1.775,
+          "wrist_span_m": 0.7045,
+          "torso_yaw_deg_s": 83.76
+        },
+        "fixed": {
+          "arm_speed_m_s": 1.4387,
+          "leg_speed_m_s": 0.8333,
+          "arm_leg_ratio": 1.727,
+          "wrist_span_m": 0.7276,
+          "torso_yaw_deg_s": 94.08
+        },
+        "edge_gap": {
+          "arm_speed_m_s": 1.7663,
+          "leg_speed_m_s": 0.9855,
+          "arm_leg_ratio": 1.792,
+          "wrist_span_m": 0.6852,
+          "torso_yaw_deg_s": 73.73
+        }
+      },
+      "torso_turn": {
+        "n_segments": 13,
+        "text_matched_segments": 13,
+        "text_fallback_segments": 0,
+        "target_caption_hit_rate": 1.0,
+        "avoid_caption_rate": null,
+        "full": {
+          "arm_speed_m_s": 2.6152,
+          "leg_speed_m_s": 1.3387,
+          "arm_leg_ratio": 1.954,
+          "wrist_span_m": 0.7607,
+          "torso_yaw_deg_s": 304.47
+        },
+        "fixed": {
+          "arm_speed_m_s": 2.6005,
+          "leg_speed_m_s": 1.2978,
+          "arm_leg_ratio": 2.004,
+          "wrist_span_m": 0.6905,
+          "torso_yaw_deg_s": 374.5
+        },
+        "edge_gap": {
+          "arm_speed_m_s": 2.6546,
+          "leg_speed_m_s": 1.3985,
+          "arm_leg_ratio": 1.898,
+          "wrist_span_m": 0.8436,
+          "torso_yaw_deg_s": 223.34
+        }
+      }
+    },
+    "E10": {
+      "baseline_B": {
+        "n_segments": 5,
+        "text_matched_segments": null,
+        "text_fallback_segments": null,
+        "target_caption_hit_rate": null,
+        "avoid_caption_rate": null,
+        "full": {
+          "arm_speed_m_s": 1.0667,
+          "leg_speed_m_s": 0.7092,
+          "arm_leg_ratio": 1.504,
+          "wrist_span_m": 0.7788,
+          "torso_yaw_deg_s": 47.43
+        },
+        "fixed": {
+          "arm_speed_m_s": 0.851,
+          "leg_speed_m_s": 0.5922,
+          "arm_leg_ratio": 1.437,
+          "wrist_span_m": 0.8109,
+          "torso_yaw_deg_s": 56.39
+        },
+        "edge_gap": {
+          "arm_speed_m_s": 1.1505,
+          "leg_speed_m_s": 0.7532,
+          "arm_leg_ratio": 1.527,
+          "wrist_span_m": 0.7663,
+          "torso_yaw_deg_s": 43.61
+        }
+      },
+      "no_leg": {
+        "n_segments": 11,
+        "text_matched_segments": 11,
+        "text_fallback_segments": 0,
+        "target_caption_hit_rate": 1.0,
+        "avoid_caption_rate": 0.0,
+        "full": {
+          "arm_speed_m_s": 1.1533,
+          "leg_speed_m_s": 0.5313,
+          "arm_leg_ratio": 2.171,
+          "wrist_span_m": 0.6614,
+          "torso_yaw_deg_s": 56.54
+        },
+        "fixed": {
+          "arm_speed_m_s": 0.9525,
+          "leg_speed_m_s": 0.4247,
+          "arm_leg_ratio": 2.243,
+          "wrist_span_m": 0.6409,
+          "torso_yaw_deg_s": 54.17
+        },
+        "edge_gap": {
+          "arm_speed_m_s": 1.4222,
+          "leg_speed_m_s": 0.6767,
+          "arm_leg_ratio": 2.102,
+          "wrist_span_m": 0.6871,
+          "torso_yaw_deg_s": 58.95
+        }
+      },
+      "leg_lift": {
+        "n_segments": 11,
+        "text_matched_segments": 11,
+        "text_fallback_segments": 0,
+        "target_caption_hit_rate": 1.0,
+        "avoid_caption_rate": null,
+        "full": {
+          "arm_speed_m_s": 1.539,
+          "leg_speed_m_s": 1.2607,
+          "arm_leg_ratio": 1.221,
+          "wrist_span_m": 0.7828,
+          "torso_yaw_deg_s": 61.61
+        },
+        "fixed": {
+          "arm_speed_m_s": 1.0281,
+          "leg_speed_m_s": 1.1674,
+          "arm_leg_ratio": 0.881,
+          "wrist_span_m": 0.7134,
+          "torso_yaw_deg_s": 48.89
+        },
+        "edge_gap": {
+          "arm_speed_m_s": 2.1161,
+          "leg_speed_m_s": 1.3778,
+          "arm_leg_ratio": 1.536,
+          "wrist_span_m": 0.8569,
+          "torso_yaw_deg_s": 74.88
+        }
+      },
+      "arm_open": {
+        "n_segments": 9,
+        "text_matched_segments": 9,
+        "text_fallback_segments": 0,
+        "target_caption_hit_rate": 1.0,
+        "avoid_caption_rate": null,
+        "full": {
+          "arm_speed_m_s": 1.8202,
+          "leg_speed_m_s": 1.0698,
+          "arm_leg_ratio": 1.701,
+          "wrist_span_m": 0.7864,
+          "torso_yaw_deg_s": 126.06
+        },
+        "fixed": {
+          "arm_speed_m_s": 1.6043,
+          "leg_speed_m_s": 1.0222,
+          "arm_leg_ratio": 1.569,
+          "wrist_span_m": 0.6698,
+          "torso_yaw_deg_s": 110.53
+        },
+        "edge_gap": {
+          "arm_speed_m_s": 2.094,
+          "leg_speed_m_s": 1.1272,
+          "arm_leg_ratio": 1.858,
+          "wrist_span_m": 0.9224,
+          "torso_yaw_deg_s": 143.02
+        }
+      },
+      "torso_turn": {
+        "n_segments": 10,
+        "text_matched_segments": 10,
+        "text_fallback_segments": 0,
+        "target_caption_hit_rate": 1.0,
+        "avoid_caption_rate": null,
+        "full": {
+          "arm_speed_m_s": 2.489,
+          "leg_speed_m_s": 1.4922,
+          "arm_leg_ratio": 1.668,
+          "wrist_span_m": 0.8585,
+          "torso_yaw_deg_s": 233.63
+        },
+        "fixed": {
+          "arm_speed_m_s": 2.347,
+          "leg_speed_m_s": 1.3359,
+          "arm_leg_ratio": 1.757,
+          "wrist_span_m": 0.7331,
+          "torso_yaw_deg_s": 301.12
+        },
+        "edge_gap": {
+          "arm_speed_m_s": 2.6596,
+          "leg_speed_m_s": 1.6642,
+          "arm_leg_ratio": 1.598,
+          "wrist_span_m": 0.9839,
+          "torso_yaw_deg_s": 165.92
+        }
+      }
+    }
+  },
+  "aggregate": {
+    "baseline_B": {
+      "n": 3,
+      "target_caption_hit_rate": null,
+      "avoid_caption_rate": null,
+      "text_fallback_total": 0,
+      "full": {
+        "arm_speed_m_s": 1.448,
+        "leg_speed_m_s": 0.953,
+        "arm_leg_ratio": 1.525,
+        "wrist_span_m": 0.685,
+        "torso_yaw_deg_s": 66.75
+      },
+      "fixed": {
+        "arm_speed_m_s": 1.377,
+        "leg_speed_m_s": 1.013,
+        "arm_leg_ratio": 1.383,
+        "wrist_span_m": 0.676,
+        "torso_yaw_deg_s": 76.46
+      },
+      "edge_gap": {
+        "arm_speed_m_s": 1.467,
+        "leg_speed_m_s": 0.849,
+        "arm_leg_ratio": 1.717,
+        "wrist_span_m": 0.703,
+        "torso_yaw_deg_s": 57.993
+      }
+    },
+    "no_leg": {
+      "n": 3,
+      "target_caption_hit_rate": 1.0,
+      "avoid_caption_rate": 0.074,
+      "text_fallback_total": 0,
+      "full": {
+        "arm_speed_m_s": 1.31,
+        "leg_speed_m_s": 0.652,
+        "arm_leg_ratio": 2.024,
+        "wrist_span_m": 0.739,
+        "torso_yaw_deg_s": 65.907
+      },
+      "fixed": {
+        "arm_speed_m_s": 0.923,
+        "leg_speed_m_s": 0.451,
+        "arm_leg_ratio": 2.074,
+        "wrist_span_m": 0.756,
+        "torso_yaw_deg_s": 56.98
+      },
+      "edge_gap": {
+        "arm_speed_m_s": 1.768,
+        "leg_speed_m_s": 0.887,
+        "arm_leg_ratio": 2.003,
+        "wrist_span_m": 0.721,
+        "torso_yaw_deg_s": 74.567
+      }
+    },
+    "leg_lift": {
+      "n": 3,
+      "target_caption_hit_rate": 0.97,
+      "avoid_caption_rate": null,
+      "text_fallback_total": 0,
+      "full": {
+        "arm_speed_m_s": 1.412,
+        "leg_speed_m_s": 1.111,
+        "arm_leg_ratio": 1.284,
+        "wrist_span_m": 0.71,
+        "torso_yaw_deg_s": 53.92
+      },
+      "fixed": {
+        "arm_speed_m_s": 0.796,
+        "leg_speed_m_s": 0.938,
+        "arm_leg_ratio": 0.87,
+        "wrist_span_m": 0.685,
+        "torso_yaw_deg_s": 44.09
+      },
+      "edge_gap": {
+        "arm_speed_m_s": 2.019,
+        "leg_speed_m_s": 1.283,
+        "arm_leg_ratio": 1.568,
+        "wrist_span_m": 0.736,
+        "torso_yaw_deg_s": 63.287
+      }
+    },
+    "arm_open": {
+      "n": 3,
+      "target_caption_hit_rate": 1.0,
+      "avoid_caption_rate": null,
+      "text_fallback_total": 1,
+      "full": {
+        "arm_speed_m_s": 1.477,
+        "leg_speed_m_s": 0.79,
+        "arm_leg_ratio": 2.009,
+        "wrist_span_m": 0.718,
+        "torso_yaw_deg_s": 80.37
+      },
+      "fixed": {
+        "arm_speed_m_s": 1.179,
+        "leg_speed_m_s": 0.683,
+        "arm_leg_ratio": 1.951,
+        "wrist_span_m": 0.694,
+        "torso_yaw_deg_s": 74.797
+      },
+      "edge_gap": {
+        "arm_speed_m_s": 1.718,
+        "leg_speed_m_s": 0.873,
+        "arm_leg_ratio": 2.071,
+        "wrist_span_m": 0.754,
+        "torso_yaw_deg_s": 84.883
+      }
+    },
+    "torso_turn": {
+      "n": 3,
+      "target_caption_hit_rate": 1.0,
+      "avoid_caption_rate": null,
+      "text_fallback_total": 0,
+      "full": {
+        "arm_speed_m_s": 2.451,
+        "leg_speed_m_s": 1.344,
+        "arm_leg_ratio": 1.831,
+        "wrist_span_m": 0.771,
+        "torso_yaw_deg_s": 262.53
+      },
+      "fixed": {
+        "arm_speed_m_s": 2.395,
+        "leg_speed_m_s": 1.27,
+        "arm_leg_ratio": 1.888,
+        "wrist_span_m": 0.733,
+        "torso_yaw_deg_s": 329.04
+      },
+      "edge_gap": {
+        "arm_speed_m_s": 2.528,
+        "leg_speed_m_s": 1.431,
+        "arm_leg_ratio": 1.78,
+        "wrist_span_m": 0.813,
+        "torso_yaw_deg_s": 191.513
+      }
+    }
+  }
+}

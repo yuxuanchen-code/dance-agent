@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>音乐节拍可视化</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; color: #edf2f4; background: #10171d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  main { max-width: 1120px; margin: auto; padding: clamp(16px, 4vw, 48px); }
+  h1 { margin: 0 0 22px; font-size: clamp(26px, 4vw, 40px); letter-spacing: -.04em; }
+  h2 { font-size: 18px; }
+  label, .muted { color: #aabac4; }
+  .bar, .legend, .event-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .bar { justify-content: space-between; }
+  select, button { color: inherit; background: #24333e; padding: 8px 12px; border-radius: 7px; border: 1px solid #405360; font: inherit; }
+  select { max-width: 100%; margin-left: 7px; }
+  button, canvas { cursor: pointer; }
+  :focus-visible { outline: 2px solid #73e4c6; outline-offset: 3px; }
+  a { color: #8edbff; }
+  .live { background: #15222b; border: 1px solid #324652; border-radius: 12px; margin: 14px 0; padding: 14px; }
+  .live .bar { min-height: 42px; }
+  .live h2 { margin: 0; }
+  .clock { color: #aabac4; font-variant-numeric: tabular-nums; }
+  .clock strong { color: #edf2f4; font-size: 1.35rem; }
+  .beat-count { font-weight: 650; color: #80dfca; }
+  .beat-count[data-downbeat="true"] { color: #c8acff; }
+  #rhythm { height: 194px; }
+  .rhythm-controls { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 5px 8px 10px; font-size: 14px; }
+  .transition-row .time { color: #8dd6ff; }
+  .pattern-row .time, .cue[data-pattern="true"] { color: #ff8fa5; }
+  .meter-table { width: 100%; border-collapse: collapse; text-align: left; }
+  .meter-table th, .meter-table td { padding: 9px; border-bottom: 1px solid #30404b; }
+  .meter-table th:first-child { width: 27%; }
+  .meter-table td:nth-child(2), .meter-table td:nth-child(3) { white-space: nowrap; }
+  #track-meters { margin: 24px 0; overflow-x: auto; scroll-margin-top: 14px; }
+  .readings { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 20px; }
+  .reading { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px; font-size: 13px; }
+  .reading output { font-variant-numeric: tabular-nums; color: #edf2f4; }
+  .level { grid-column: 1 / -1; height: 5px; background: #2c3b46; border-radius: 4px; overflow: hidden; }
+  .level i { display: block; height: 100%; background: var(--fill); transform: scaleX(0); transform-origin: left; }
+  .cue { grid-column: 1 / -1; color: #b8c8d1; min-height: 1.4em; font-size: 14px; }
+  .cue[data-reached="true"] { color: #ffd084; }
+  .overview { position: relative; }
+  .cursor-track { position: absolute; inset: 9px 14px 30px 52px; pointer-events: none; }
+  .cursor { position: absolute; height: 100%; width: 1px; background: #fff; }
+  .event-row[data-reached="true"] { outline: 1px solid #ffd084; }
+  .chart { background: #18232c; padding: 12px; border: 1px solid #30404b; border-radius: 12px; }
+  canvas { display: block; width: 100%; height: 295px; }
+  .legend { font-size: 13px; padding: 0 8px 6px; }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 3px; margin-right: 6px; background: var(--swatch); vertical-align: middle; }
+  audio { width: 100%; display: block; margin-top: 12px; }
+  .events { display: grid; gap: 8px; }
+  .event-row { background: #18232c; padding: 10px 12px; border-radius: 8px; }
+  .event-row button { margin-left: auto; }
+  .event-row .description { flex: 1 1 280px; font-size: 14px; color: #aabac4; }
+  .event-row .time { font-variant-numeric: tabular-nums; color: #ffd084; }
+  @media (max-width: 500px) { .event-row .description { flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>音乐节拍可视化</h1>
+  <div class="bar">
+    <label>音频片段<select id="clip"></select></label>
+    <div class="bar">
+      <a id="track-meter-link" href="#track-meters" hidden>全部曲目拍号</a>
+      <a id="download">分析 JSON</a>
+    </div>
+  </div>
+  <p class="muted" id="info"></p>
+  <p id="track-meter-current" hidden></p>
+  <audio id="audio" controls preload="metadata"></audio>
+  <section class="live" aria-labelledby="live-title">
+    <div class="bar">
+      <h2 id="live-title">播放中的节拍</h2>
+      <span class="beat-count" id="beat-count"></span>
+      <span class="muted" id="meter-info"></span>
+      <span class="clock"><strong id="play-time">0.00</strong> / <span id="total-time"></span> 秒</span>
+    </div>
+    <div class="legend">
+      <span style="--swatch:#94a4b1">细分拍（空心为推断）</span>
+      <span style="--swatch:#73e4c6">主拍（越高越强）</span>
+      <span id="downbeat-legend" style="--swatch:#bd9cff">小节首拍</span>
+      <span style="--swatch:#8dd6ff">变速／换拍</span>
+      <span style="--swatch:#ff8fa5">明显节奏型变化</span>
+      <span style="--swatch:#ffd084">突出事件</span>
+    </div>
+    <div class="rhythm-controls">
+      <label>试听<select id="click-track">
+        <option value="music">原音</option>
+        <option value="beats">叠加主拍声</option>
+        <option value="subbeats">叠加细分拍声</option>
+      </select></label>
+      <label><input type="checkbox" id="show-attacks" checked> 显示检测到的起音</label>
+      <label><input type="checkbox" id="raw-grid"> 对比原始节拍线</label>
+    </div>
+    <canvas id="rhythm" aria-label="滚动节拍和事件，点击定位到对应时间"></canvas>
+    <div class="readings">
+      <div class="reading">
+        <span>起音强度</span><output id="onset-value"></output>
+        <div class="level" aria-hidden="true"><i id="onset-level" style="--fill:#73e4c6"></i></div>
+      </div>
+      <div class="reading">
+        <span>RMS 能量</span><output id="rms-value"></output>
+        <div class="level" aria-hidden="true"><i id="rms-level" style="--fill:#8bbdff"></i></div>
+      </div>
+      <span class="cue" id="cue"></span>
+    </div>
+  </section>
+  <section class="chart" aria-label="音乐特征曲线">
+    <div class="legend">
+      <span style="--swatch:#73e4c6">起音强度</span>
+      <span style="--swatch:#8bbdff">RMS 能量</span>
+      <span style="--swatch:#567e75">节拍</span>
+      <span id="overview-downbeat-legend" style="--swatch:#bd9cff">小节首拍</span>
+      <span style="--swatch:#ff8fa5">明显节奏型变化</span>
+      <span style="--swatch:#ffd084">推荐事件</span>
+    </div>
+    <div class="overview">
+      <canvas id="chart" aria-label="点击特征曲线试听附近片段，或使用下方事件按钮"></canvas>
+      <div class="cursor-track" aria-hidden="true"><div class="cursor" id="cursor"></div></div>
+    </div>
+  </section>
+  <p class="muted" id="status" aria-live="polite">点击滚动时间轴定位，或点击下方曲线试听附近片段。</p>
+  <section aria-labelledby="transition-title">
+    <h2 id="transition-title">节拍与节奏型变化</h2>
+    <div class="events" id="transitions"></div>
+  </section>
+  <div class="bar">
+    <h2>突出事件</h2>
+    <label><input id="all" type="checkbox"> 显示全部候选</label>
+  </div>
+  <div class="events" id="events"></div>
+  <section id="track-meters" aria-labelledby="track-meter-title" hidden>
+    <h2 id="track-meter-title">曲目拍号</h2>
+    <table class="meter-table">
+      <thead><tr><th scope="col">曲目</th><th scope="col">建议拍号</th><th scope="col">把握程度</th><th scope="col">依据</th></tr></thead>
+      <tbody id="track-meter-rows"></tbody>
+    </table>
+  </section>
+</main>
+<script type="application/json" id="data">__MUSIC_DATA__</script>
+<script>
+  const clips = JSON.parse(document.querySelector('#data').textContent);
+  const select = document.querySelector('#clip');
+  const canvas = document.querySelector('#chart');
+  const ctx = canvas.getContext('2d');
+  const audio = document.querySelector('#audio');
+  const toggle = document.querySelector('#all');
+  const events = document.querySelector('#events');
+  const status = document.querySelector('#status');
+  const rhythm = document.querySelector('#rhythm');
+  const rhythmContext = rhythm.getContext('2d');
+  const cursor = document.querySelector('#cursor');
+  const beatCount = document.querySelector('#beat-count');
+  const playTime = document.querySelector('#play-time');
+  const totalTime = document.querySelector('#total-time');
+  const cue = document.querySelector('#cue');
+  const rawGrid = document.querySelector('#raw-grid');
+  const showAttacks = document.querySelector('#show-attacks');
+  const meterInfo = document.querySelector('#meter-info');
+  const clickTrack = document.querySelector('#click-track');
+  const transitionList = document.querySelector('#transitions');
+  const onsetValue = document.querySelector('#onset-value');
+  const rmsValue = document.querySelector('#rms-value');
+  const onsetLevel = document.querySelector('#onset-level');
+  const rmsLevel = document.querySelector('#rms-level');
+  const margins = {left: 52, right: 14};
+  let clip;
+  let stopAt = null;
+  let audition = 0;
+  let auditionSeek = null;
+  let animation = null;
+  let rhythmSize;
+  let downbeats;
+  let displayedEvents;
+  let eventTimes;
+  let eventRows;
+  let highlightedRow;
+  let onsetMax;
+  let rmsMin;
+  let transitionTimes;
+  let pendingAudio = null;
+  let subbeatTimes;
+  let sectionStarts;
+
+  const clamp = (value, minimum, maximum) => Math.min(maximum, Math.max(minimum, value));
+
+  function firstAfter(times, time) {
+    let first = 0;
+    let last = times.length;
+    while (first < last) {
+      const mid = Math.floor((first + last) / 2);
+      if (times[mid] <= time) first = mid + 1;
+      else last = mid;
+    }
+    return first;
+  }
+
+  function sizeCanvas(element, context) {
+    const {width, height} = element.getBoundingClientRect();
+    const scale = window.devicePixelRatio || 1;
+    element.width = Math.round(width * scale);
+    element.height = Math.round(height * scale);
+    context.scale(scale, scale);
+    return {width, height};
+  }
+
+  function line(context, x1, y1, x2, y2, color, size = 1) {
+    context.beginPath();
+    context.strokeStyle = color;
+    context.lineWidth = size;
+    context.moveTo(x1, y1);
+    context.lineTo(x2, y2);
+    context.stroke();
+  }
+
+  function dot(context, x, y, radius, color) {
+    context.beginPath();
+    context.fillStyle = color;
+    context.arc(x, y, radius, 0, 2 * Math.PI);
+    context.fill();
+  }
+
+  function rhythmWindow(width, time) {
+    const padding = 11;
+    const span = Math.max(1, width - 2 * padding);
+    const seconds = width < 500 ? 4 : 6;
+    const start = time - seconds * 0.27;
+    return {
+      start, end: start + seconds,
+      position: value => padding + span * (value - start) / seconds,
+      secondsAt: x => start + seconds * (x - padding) / span,
+    };
+  }
+
+  function drawRhythm(time, beatIndex, eventIndex) {
+    const {width, height} = rhythmSize;
+    if (!width || !height) return;
+    const context = rhythmContext;
+    const {start, end, position} = rhythmWindow(width, time);
+    const beatY = 58;
+    const subdivisionY = 88;
+    const transitionY = 123;
+    const eventY = 157;
+    const trackStart = position(Math.max(0, start));
+    const trackEnd = position(Math.min(clip.duration_seconds, end));
+    context.clearRect(0, 0, width, height);
+    context.fillStyle = '#1c2b35';
+    context.fillRect(trackStart, 16, trackEnd - trackStart, height - 37);
+    line(context, trackStart, beatY, trackEnd, beatY, '#49606e');
+    line(context, trackStart, subdivisionY, trackEnd, subdivisionY, '#49606e');
+    line(context, trackStart, transitionY, trackEnd, transitionY, '#49606e');
+    line(context, trackStart, eventY, trackEnd, eventY, '#49606e');
+    context.font = '11px system-ui';
+    context.textAlign = 'center';
+    context.fillStyle = '#aabac4';
+    for (let second = Math.max(0, Math.ceil(start)); second <= Math.min(end, clip.duration_seconds); second += 1) {
+      const x = position(second);
+      line(context, x, 16, x, height - 21, '#344953');
+      context.fillText(second + ' s', x, height - 5);
+    }
+
+    if (rawGrid.checked) {
+      context.setLineDash([3, 3]);
+      for (const raw of clip.raw_beats_seconds.slice(firstAfter(clip.raw_beats_seconds, start),
+                                                    firstAfter(clip.raw_beats_seconds, end))) {
+        line(context, position(raw), 16, position(raw), beatY + 16, '#aabac4');
+      }
+      context.setLineDash([]);
+    }
+
+    const beats = clip.beats_seconds;
+    const beatAge = time - beats[beatIndex];
+    for (let i = firstAfter(beats, start); i < beats.length && beats[i] < end; i += 1) {
+      const x = position(beats[i]);
+      const first = downbeats.has(beats[i]);
+      const active = i === beatIndex && beatAge < 0.20;
+      const color = first ? '#c8acff' : '#73e4c6';
+      context.globalAlpha = active || beats[i] > time ? 1 : 0.48;
+      const strength = clip.beat_grid[i].strength;
+      const top = beatY - 7 - strength * 30;
+      line(context, x, top, x, beatY + 8, color, active ? 4 : 2);
+      dot(context, x, top, active ? 6 : first ? 4.5 : 2.5, color);
+      context.globalAlpha = 1;
+    }
+
+    const attacks = clip.detected_attack_seconds;
+    if (showAttacks.checked) {
+      for (let i = firstAfter(attacks, start); i < attacks.length && attacks[i] < end; i += 1) {
+        dot(context, position(attacks[i]), subdivisionY + 12, 2, '#d8b78f');
+      }
+    }
+    for (let i = firstAfter(subbeatTimes, start); i < subbeatTimes.length && subbeatTimes[i] < end; i += 1) {
+      const subbeat = clip.subbeats[i];
+      const x = position(subbeatTimes[i]);
+      const color = subbeat.downbeat ? '#c8acff' : subbeat.main_beat ? '#73e4c6' : '#aabac4';
+      if (subbeat.observed) {
+        dot(context, x, subdivisionY, subbeat.main_beat ? 4 : 2.8, color);
+      } else {
+        context.beginPath();
+        context.arc(x, subdivisionY, 3, 0, 2 * Math.PI);
+        context.strokeStyle = color;
+        context.lineWidth = 1;
+        context.stroke();
+      }
+    }
+
+    for (let i = firstAfter(transitionTimes, start); i < transitionTimes.length && transitionTimes[i] < end; i += 1) {
+      const value = transitionTimes[i];
+      const pattern = clip.rhythm_transitions[i].type === 'rhythm_pattern_change';
+      const y = transitionY + (pattern ? 13 : 0);
+      const x = position(value);
+      const recent = value <= time && time - value < 0.6;
+      const size = recent ? 8 : 5;
+      context.beginPath();
+      context.fillStyle = pattern ? '#ff8fa5' : '#8dd6ff';
+      context.moveTo(x, y - size);
+      context.lineTo(x + size, y);
+      context.lineTo(x, y + size);
+      context.lineTo(x - size, y);
+      context.closePath();
+      context.fill();
+    }
+
+    for (let i = firstAfter(eventTimes, start); i < eventTimes.length && eventTimes[i] < end; i += 1) {
+      const x = position(eventTimes[i]);
+      const active = i === eventIndex;
+      const color = displayedEvents[i].selected ? '#ffd084' : '#a39580';
+      context.globalAlpha = active || eventTimes[i] > time ? 1 : 0.48;
+      line(context, x, eventY - 10, x, eventY + 10, color, active ? 4 : 2);
+      dot(context, x, eventY, active ? 7 : 4, color);
+      context.globalAlpha = 1;
+    }
+
+    const playhead = position(time);
+    const pulse = beatAge < 0.20;
+    const playheadColor = pulse ? (downbeats.has(beats[beatIndex]) ? '#c8acff' : '#73e4c6') : '#edf2f4';
+    line(context, playhead, 13, playhead, height - 20, playheadColor, pulse ? 3 : 1.5);
+    dot(context, playhead, 9, pulse ? 4 : 2.5, playheadColor);
+  }
+
+  function featureAt(values, time, frame) {
+    const next = Math.min(frame + 1, clip.time.length - 1);
+    const duration = clip.time[next] - clip.time[frame];
+    const mix = duration > 0 ? clamp((time - clip.time[frame]) / duration, 0, 1) : 0;
+    return values[frame] + mix * (values[next] - values[frame]);
+  }
+
+  function renderPlayback() {
+    const time = clamp(audio.currentTime, 0, clip.duration_seconds);
+    const beats = clip.beats_seconds;
+    const beatIndex = firstAfter(beats, time) - 1;
+    const nextEvent = firstAfter(eventTimes, time);
+    const recent = nextEvent > 0 && time - eventTimes[nextEvent - 1] < 0.6;
+    const lastEvent = recent ? nextEvent - 1 : -1;
+    const firstBeat = beatIndex >= 0 && downbeats.has(beats[beatIndex]);
+    const accent = beatIndex < 0 ? '' : {strong: '强', medium: '中', weak: '弱'}[clip.beat_grid[beatIndex].accent];
+    const lastChange = firstAfter(transitionTimes, time) - 1;
+    const change = clip.rhythm_transitions[lastChange];
+    const activeChange = change && time - change.time_seconds < 0.6;
+    const section = clip.meter_sections[Math.max(0, firstAfter(sectionStarts, time) - 1)];
+    const grouping = section.subdivisions_per_beat ? ' · 每主拍 ' + section.subdivisions_per_beat + ' 小拍'
+      : section.subdivision_scope === 'partial' ? ' · 局部细分拍' : '';
+    meterInfo.textContent = (section.meter ? section.meter + ' 型'
+      : clip.track_meter ? '片段首拍未确定' : '拍号未确定') + grouping;
+    playTime.textContent = time.toFixed(2);
+    const barIndex = firstAfter(clip.downbeats_seconds, time) - 1;
+    const lastBar = clip.downbeats_seconds[barIndex];
+    const inBar = section.meter && lastBar >= section.start_seconds
+      ? beatIndex - firstAfter(beats, lastBar) + 2 : 0;
+    beatCount.textContent = !beats.length ? '未检测到节拍' : beatIndex < 0 ? '等待第一拍'
+      : '第 ' + (beatIndex + 1) + ' / ' + beats.length + ' 拍 · ' + accent + (firstBeat ? ' · 小节首拍' : inBar > 0 ? ' · 小节第 ' + inBar + ' 拍' : '');
+    beatCount.dataset.downbeat = String(firstBeat);
+    cursor.style.left = (100 * time / clip.duration_seconds) + '%';
+
+    const frame = Math.max(0, firstAfter(clip.time, time) - 1);
+    const onset = featureAt(clip.onset, time, frame);
+    const rms = featureAt(clip.rms, time, frame);
+    onsetValue.textContent = onset.toFixed(1);
+    rmsValue.textContent = rms.toFixed(1) + ' dBFS';
+    onsetLevel.style.transform = 'scaleX(' + clamp(onset / onsetMax, 0, 1) + ')';
+    rmsLevel.style.transform = 'scaleX(' + clamp((rms - rmsMin) / -rmsMin, 0, 1) + ')';
+
+    const event = displayedEvents[recent ? lastEvent : nextEvent];
+    cue.textContent = activeChange ? change.label + ' · ' + transitionText(change)
+      : event ? (recent ? '当前事件 · ' : '下一事件 · ') + event.label
+        + ' · ' + event.time_seconds.toFixed(2) + ' 秒' : '';
+    cue.dataset.reached = String(recent || Boolean(activeChange));
+    cue.dataset.pattern = String(Boolean(activeChange) && change.type === 'rhythm_pattern_change');
+    const row = eventRows[lastEvent];
+    if (highlightedRow !== row) {
+      if (highlightedRow) delete highlightedRow.dataset.reached;
+      if (row) row.dataset.reached = 'true';
+      highlightedRow = row;
+    }
+    if (rhythmSize) drawRhythm(time, beatIndex, lastEvent);
+  }
+
+  function updatePlayback() {
+    if (stopAt !== null && audio.currentTime >= stopAt) {
+      stopAt = null;
+      audio.pause();
+    }
+    renderPlayback();
+  }
+
+  function animate() {
+    animation = null;
+    updatePlayback();
+    if (!audio.paused && !audio.ended) scheduleAnimation();
+  }
+
+  function scheduleAnimation() {
+    if (animation === null) animation = requestAnimationFrame(animate);
+  }
+
+  function refreshCharts() {
+    rhythmSize = sizeCanvas(rhythm, rhythmContext);
+    drawOverview();
+    renderPlayback();
+  }
+
+  function visibleEvents() {
+    return clip.events.filter(event => toggle.checked || event.selected);
+  }
+
+  function drawOverview() {
+    const {width, height} = sizeCanvas(canvas, ctx);
+    if (!width || !height) return;
+    const x = time => margins.left + (width - margins.left - margins.right) * time / clip.duration_seconds;
+
+    function panel(values, minimum, maximum, top, bottom, color) {
+      const y = value => bottom - (bottom - top) * (value - minimum) / (maximum - minimum);
+      for (let step = 0; step <= 3; step += 1) {
+        const value = minimum + (maximum - minimum) * step / 3;
+        line(ctx, x(0), y(value), x(clip.duration_seconds), y(value), '#314350');
+        ctx.fillStyle = '#afbec8';
+        ctx.fillText(value.toFixed(0), 5, y(value) + 4);
+      }
+      ctx.beginPath();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.6;
+      for (let i = 0; i < values.length; i += 1) {
+        if (i === 0) ctx.moveTo(x(clip.time[i]), y(values[i]));
+        else ctx.lineTo(x(clip.time[i]), y(values[i]));
+      }
+      ctx.stroke();
+    }
+
+    ctx.font = '12px system-ui';
+    const bottom = height - 30;
+    if (rawGrid.checked) {
+      ctx.setLineDash([3, 3]);
+      for (const time of clip.raw_beats_seconds) line(ctx, x(time), 9, x(time), bottom, '#aabac4');
+      ctx.setLineDash([]);
+    }
+    for (const beat of clip.beat_grid) {
+      const at = x(beat.time_seconds);
+      line(ctx, at, 9, at, bottom, '#45655f', 1 + beat.strength);
+    }
+    for (const time of clip.downbeats_seconds) line(ctx, x(time), 9, x(time), bottom, '#8d71bb', 1.4);
+    panel(clip.onset, 0, onsetMax, 14, height / 2 - 15, '#73e4c6');
+    panel(clip.rms, rmsMin, Math.max(0, ...clip.rms), height / 2 + 10, bottom, '#8bbdff');
+    ctx.fillStyle = '#afbec8';
+    ctx.textAlign = 'center';
+    const ticks = Math.max(2, Math.min(10, Math.floor(width / 75)));
+    for (let i = 0; i <= ticks; i += 1) {
+      const time = clip.duration_seconds * i / ticks;
+      ctx.fillText(time.toFixed(1) + 's', x(time), height - 8);
+    }
+    for (const change of clip.rhythm_transitions) {
+      const at = x(change.time_seconds);
+      const color = change.type === 'rhythm_pattern_change' ? '#ff8fa5' : '#8dd6ff';
+      line(ctx, at, 9, at, bottom, color, 2);
+      dot(ctx, at, 19, 3.5, color);
+    }
+    for (const event of visibleEvents()) {
+      const at = x(event.time_seconds);
+      const color = event.selected ? '#ffd084' : '#a39580';
+      line(ctx, at, 9, at, bottom, color, event.selected ? 2 : 1);
+      ctx.beginPath();
+      ctx.fillStyle = color;
+      ctx.arc(at, 9, event.selected ? 4 : 2, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+  }
+
+  function sourceUrl() {
+    if (clickTrack.value === 'subbeats' && clip.subbeat_audio_url) return clip.subbeat_audio_url;
+    if (clickTrack.value === 'beats' && clip.beat_audio_url) return clip.beat_audio_url;
+    return clip.audio_url;
+  }
+
+  function switchAudioMix() {
+    const previous = pendingAudio;
+    pendingAudio = {
+      time: previous ? previous.time : audio.currentTime,
+      playing: previous ? previous.playing : !audio.paused,
+      stop: previous ? previous.stop : stopAt,
+    };
+    audition += 1;
+    audio.src = sourceUrl();
+  }
+
+  function restoreAudioMix() {
+    if (!pendingAudio) return;
+    const {time, playing, stop} = pendingAudio;
+    pendingAudio = null;
+    const seek = clamp(time, 0, clip.duration_seconds);
+    stopAt = stop;
+    auditionSeek = seek;
+    audio.currentTime = seek;
+    if (playing) {
+      audio.play().catch(() => {
+        status.textContent = '已切换试听音轨，请按播放继续。';
+      });
+    }
+  }
+
+  function listen(time) {
+    pendingAudio = null;
+    const request = ++audition;
+    const start = Math.max(0, time - 1.25);
+    const end = Math.min(clip.duration_seconds, time + 1.25);
+    status.textContent = '试听 ' + start.toFixed(2) + '–' + end.toFixed(2) + ' 秒';
+    function play() {
+      if (request !== audition) return;
+      stopAt = end;
+      auditionSeek = start;
+      audio.currentTime = start;
+      audio.play().catch(() => {
+        if (request !== audition) return;
+        stopAt = null;
+        status.textContent = '请使用音频控件播放。';
+      });
+      renderPlayback();
+    }
+    if (audio.readyState >= 1) play();
+    else audio.addEventListener('loadedmetadata', play, {once: true});
+  }
+
+  function evidenceText(event) {
+    const e = event.evidence[0];
+    const number = (value, digits = 1) => value.toFixed(digits);
+    if (e.type === 'accent') return '起音峰为附近峰值中位数的 ' + number(e.ratio) + ' 倍';
+    if (e.type === 'pause' || e.type === 'reentry') {
+      return '停顿与活跃段相差 ' + number(e.active_rms_dbfs - e.quiet_rms_dbfs) + ' dB'
+        + ' · 起音 ' + number(e.quiet_onsets_per_second) + ' → ' + number(e.active_onsets_per_second) + ' 次/秒（停顿 → 活跃）';
+    }
+    if (e.type === 'sustained_change') {
+      return '前段 → 变化后 → 后续能量 ' + e.rms_dbfs.map(value => number(value)).join(' → ') + ' dBFS'
+        + ' · 两个后段的频谱差 ' + e.log_mel_shape_delta_db.map(value => number(value)).join(' / ') + ' dB';
+    }
+    if (e.type === 'representative_rhythm') return '相似节奏窗口 ' + e.similar_nonoverlapping_windows + ' 个';
+    return '与前两拍的起音分布差 ' + number(e.profile_distance, 2);
+  }
+
+  function transitionText(change) {
+    if (change.type === 'rhythm_pattern_change') {
+      return change.pattern_beats + ' 拍节奏型 · 起音 ' + change.before_onsets_per_beat.toFixed(1)
+        + ' → ' + change.after_onsets_per_beat.toFixed(1) + ' 次／拍'
+        + ' · 分布差 ' + change.profile_distance.toFixed(2);
+    }
+    if (change.type === 'tempo_change') return change.before_bpm + ' → ' + change.after_bpm + ' BPM';
+    if (change.before_meter) return change.before_meter + ' → ' + change.after_meter;
+    return change.before_beats_per_bar + ' → ' + change.after_beats_per_bar + ' 拍／小节';
+  }
+
+  function auditionRow(item, description, label = item.label) {
+    const row = document.createElement('div');
+    row.className = 'event-row';
+    const time = document.createElement('strong');
+    time.className = 'time';
+    time.textContent = item.time_seconds.toFixed(2) + ' s';
+    const title = document.createElement('span');
+    title.textContent = label;
+    const detail = document.createElement('span');
+    detail.className = 'description';
+    detail.textContent = description;
+    const button = document.createElement('button');
+    button.textContent = '试听';
+    button.setAttribute('aria-label', '试听 ' + time.textContent + ' ' + item.label);
+    button.addEventListener('click', () => listen(item.time_seconds));
+    row.append(time, title, detail, button);
+    return row;
+  }
+
+  function renderTransitions() {
+    transitionList.replaceChildren();
+    if (!clip.rhythm_transitions.length) {
+      transitionList.textContent = '这段音频未检出有持续证据的变速、换拍或明显节奏型变化。';
+      return;
+    }
+    for (const change of clip.rhythm_transitions) {
+      const row = auditionRow(change, transitionText(change));
+      row.classList.add('transition-row');
+      if (change.type === 'rhythm_pattern_change') row.classList.add('pattern-row');
+      transitionList.append(row);
+    }
+  }
+
+  function renderEvents() {
+    events.replaceChildren();
+    displayedEvents = visibleEvents();
+    eventTimes = displayedEvents.map(item => item.time_seconds);
+    eventRows = [];
+    highlightedRow = null;
+    if (!displayedEvents.length) {
+      events.textContent = toggle.checked ? '这段音频没有达到阈值的候选。' : '这段音频没有推荐事件。';
+    }
+    for (const event of displayedEvents) {
+      const label = event.label + (toggle.checked && event.selected ? ' · 推荐' : '');
+      const row = auditionRow(event, evidenceText(event), label);
+      events.append(row);
+      eventRows.push(row);
+    }
+    drawOverview();
+    renderPlayback();
+  }
+
+  function changeClip() {
+    audition += 1;
+    stopAt = null;
+    auditionSeek = null;
+    pendingAudio = null;
+    clip = clips[select.selectedIndex];
+    clickTrack.options[1].disabled = !clip.beat_audio_url;
+    clickTrack.options[2].disabled = !clip.subbeat_audio_url;
+    if (clickTrack.selectedOptions[0]?.disabled) clickTrack.value = 'music';
+    subbeatTimes = clip.subbeats.map(beat => beat.time_seconds);
+    sectionStarts = clip.meter_sections.map(section => section.start_seconds);
+    rawGrid.disabled = !clip.raw_beats_seconds.length;
+    transitionTimes = clip.rhythm_transitions.map(change => change.time_seconds);
+    audio.src = sourceUrl();
+    downbeats = new Set(clip.downbeats_seconds);
+    document.querySelector('#downbeat-legend').hidden = !downbeats.size;
+    document.querySelector('#overview-downbeat-legend').hidden = !downbeats.size;
+    onsetMax = Math.max(1, ...clip.onset);
+    rmsMin = Math.min(-15, ...clip.rms);
+    totalTime.textContent = clip.duration_seconds.toFixed(2);
+    document.querySelector('#download').href = clip.analysis_url;
+    const currentMeter = document.querySelector('#track-meter-current');
+    currentMeter.hidden = !clip.track_meter;
+    if (clip.track_meter) {
+      const {title, meter, confidence, reference_bpm: referenceBpm} = clip.track_meter;
+      currentMeter.textContent = title + ' · 建议拍号 ' + meter + ' · 把握' + confidence
+        + (referenceBpm ? ' · 曲目参考 ' + referenceBpm + ' BPM' : '');
+    }
+    const backend = clip.beat_backend === 'beat-this' ? 'Beat This' : 'librosa（仅节拍）';
+    const bpm = clip.tempo_bpm === null ? '' : ' · 基础速度约 ' + clip.tempo_bpm + ' BPM';
+    document.querySelector('#info').textContent = backend + bpm + ' · 源文件起点 '
+      + clip.source_start_seconds.toFixed(2) + ' 秒 · 片段 ' + clip.duration_seconds.toFixed(2) + ' 秒';
+    status.textContent = '点击滚动时间轴定位，或点击下方曲线试听附近片段。';
+    renderTransitions();
+    renderEvents();
+  }
+
+  const meterRows = document.querySelector('#track-meter-rows');
+  const trackedClips = clips.filter(item => item.track_meter);
+  document.querySelector('#track-meter-link').hidden = !trackedClips.length;
+  document.querySelector('#track-meters').hidden = !trackedClips.length;
+  for (const item of trackedClips) {
+    const {title, meter, confidence, basis, links} = item.track_meter;
+    const row = document.createElement('tr');
+    for (const value of [title, meter, confidence, basis]) {
+      const cell = document.createElement('td');
+      cell.textContent = value;
+      row.append(cell);
+    }
+    for (const source of links || []) {
+      const link = document.createElement('a');
+      link.href = source.url;
+      link.textContent = source.label;
+      row.lastElementChild.append(' ', link);
+    }
+    meterRows.append(row);
+  }
+
+  clips.forEach((item, index) => {
+    const name = item.name === 'music' ? item.source.split('/').slice(-2).join('/') : item.name;
+    const label = item.track_meter ? item.track_meter.title + ' · ' + item.track_meter.meter : name;
+    select.add(new Option((index + 1) + ' · ' + label, index));
+  });
+  select.addEventListener('change', changeClip);
+  toggle.addEventListener('change', renderEvents);
+  rawGrid.addEventListener('change', refreshCharts);
+  showAttacks.addEventListener('change', renderPlayback);
+  clickTrack.addEventListener('change', switchAudioMix);
+  audio.addEventListener('playing', scheduleAnimation);
+  audio.addEventListener('timeupdate', updatePlayback);
+  audio.addEventListener('seeking', () => {
+    if (auditionSeek === null || Math.abs(audio.currentTime - auditionSeek) > 0.02) {
+      stopAt = null;
+    }
+    auditionSeek = null;
+    renderPlayback();
+  });
+  audio.addEventListener('loadedmetadata', () => {
+    restoreAudioMix();
+    renderPlayback();
+  });
+  audio.addEventListener('pause', () => {
+    stopAt = null;
+    if (animation !== null) cancelAnimationFrame(animation);
+    animation = null;
+    renderPlayback();
+  });
+  audio.addEventListener('ended', renderPlayback);
+  audio.addEventListener('error', () => { status.textContent = '无法打开当前片段的试听音频。'; });
+  rhythm.addEventListener('click', event => {
+    const {left, width} = rhythm.getBoundingClientRect();
+    const {secondsAt} = rhythmWindow(width, audio.currentTime);
+    audition += 1;
+    stopAt = null;
+    pendingAudio = null;
+    audio.currentTime = clamp(secondsAt(event.clientX - left), 0, clip.duration_seconds);
+    status.textContent = '已定位到 ' + audio.currentTime.toFixed(2) + ' 秒';
+    renderPlayback();
+  });
+  canvas.addEventListener('click', event => {
+    const {left, width} = canvas.getBoundingClientRect();
+    const position = event.clientX - left - margins.left;
+    const span = width - margins.left - margins.right;
+    const time = Math.max(0, Math.min(1, position / span)) * clip.duration_seconds;
+    const nearby = [...visibleEvents(), ...clip.rhythm_transitions].filter(
+      item => Math.abs(item.time_seconds - time) * span / clip.duration_seconds <= 6,
+    );
+    nearby.sort((a, b) => Math.abs(a.time_seconds - time) - Math.abs(b.time_seconds - time));
+    listen(nearby.length ? nearby[0].time_seconds : time);
+  });
+  changeClip();
+  refreshCharts();
+  const observer = new ResizeObserver(refreshCharts);
+  observer.observe(rhythm);
+  observer.observe(canvas);
+</script>
+</body>
+</html>
+

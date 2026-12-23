@@ -1,4 +1,4 @@
-"""Score the C3 benchmark from exported 3D joint tracks and optional blind votes."""
+"""Score the C3 benchmark from exported 3D joint tracks."""
 
 import argparse
 import csv
@@ -10,7 +10,6 @@ from statistics import mean
 
 import numpy as np
 
-from blind_ratings import summarize_votes
 from motion_metrics import score_motion
 
 
@@ -38,15 +37,6 @@ def read_manifest(path):
 def write_json(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-
-
-def prepare(args):
-    from beat_reference import prepare_beats
-
-    cases, _ = read_manifest(args.manifest)
-    result = prepare_beats(cases, args.manifest.parent)
-    write_json(args.output, result)
-    print(f"Reference beats saved to {args.output}")
 
 
 def score_clip(path, args, duration, beats, accents, expected_genre):
@@ -149,7 +139,7 @@ def score(args):
                 case.get("accent_candidates_s"), expected_genre,
             )
         except (KeyError, OSError, ValueError) as error:
-            raise ValueError(f"{path.name}：{error}") from error
+            raise ValueError(f"{path.name} - {error}") from error
         if joint_count is not None and joints != joint_count:
             raise ValueError(f"{path.name} has a different joint count. Use the same skeleton and joint order.")
         joint_count = joints
@@ -158,7 +148,6 @@ def score(args):
             genre_rows.append({"case_id": case_id, **genre})
     if not rows:
         raise ValueError(f"No motion files to score in {args.motions}.")
-    votes = summarize_votes(args.votes, cases) if args.votes else None
     names = list(dict.fromkeys(key for row in rows for key in row))
     keys = [key for key in names if key not in LABEL_COLUMNS]
     analysis = {
@@ -177,8 +166,6 @@ def score(args):
         "matched_deltas": summarize_pairs(rows, keys),
         "audio_to_genre": genre_rows,
     }
-    if votes is not None:
-        analysis["blind_votes"] = votes
     write_json(args.out / "summary.json", analysis)
     with (args.out / "per_clip.csv").open("w", newline="", encoding="utf-8-sig") as file:
         writer = csv.DictWriter(file, fieldnames=names)
@@ -187,27 +174,16 @@ def score(args):
     print(f"Scored {len(rows)}/{len(inputs)} clips. Output in {args.out}")
 
 
-def blind(args):
-    cases, _ = read_manifest(args.manifest)
-    write_json(args.output, summarize_votes(args.votes, cases))
-    print(f"Blind ratings saved to {args.output}")
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(required=True)
     paths = argparse.ArgumentParser(add_help=False)
-    paths.add_argument("--manifest", type=Path, default=PACK / "cases.json")
+    paths.add_argument("--manifest", type=Path, default=PACK / "manifest.json")
 
-    beat_cmd = sub.add_parser("prepare-beats", parents=[paths], help="Extract reference beats from audio")
-    beat_cmd.add_argument("--output", type=Path, default=Path("beats.generated.json"))
-    beat_cmd.set_defaults(run=prepare)
-
-    score_cmd = sub.add_parser("score", parents=[paths], help="Calculate motion scores and optional blind ratings")
+    score_cmd = sub.add_parser("score", parents=[paths], help="Calculate motion scores")
     score_cmd.add_argument("--motions", type=Path, required=True, help="Directory with motion files such as E01_A.npz")
     score_cmd.add_argument("--out", type=Path, default=Path("results"))
     score_cmd.add_argument("--beats", type=Path, default=PACK / "beats.json")
-    score_cmd.add_argument("--votes", type=Path)
     score_cmd.add_argument("--allow-missing", action="store_true", help="Score only available motion files")
     score_cmd.add_argument("--fps", type=float, default=30)
     score_cmd.add_argument("--up-axis", choices="xyz", default="z")
@@ -216,10 +192,6 @@ def main():
     score_cmd.add_argument("--root-index", type=int, default=0)
     score_cmd.set_defaults(run=score)
 
-    blind_cmd = sub.add_parser("blind", parents=[paths], help="Summarize blind style preferences")
-    blind_cmd.add_argument("--votes", type=Path, required=True)
-    blind_cmd.add_argument("--output", type=Path, default=Path("blind_summary.json"))
-    blind_cmd.set_defaults(run=blind)
     args = parser.parse_args()
     try:
         args.run(args)

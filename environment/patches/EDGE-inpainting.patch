@@ -1,0 +1,28 @@
+diff --git a/model/diffusion.py b/model/diffusion.py
+index dc0ada7..076eabf 100644
+--- a/model/diffusion.py
++++ b/model/diffusion.py
+@@ -345,8 +345,12 @@ class GaussianDiffusion(nn.Module):
+         if return_diffusion:
+             diffusion = [x]
+ 
+-        mask = constraint["mask"].to(device)  # batch x horizon x channels
+-        value = constraint["value"].to(device)  # batch x horizon x channels
++        mask = constraint["mask"].to(device=device, dtype=x.dtype)  # batch x horizon x channels
++        value = constraint["value"].to(device=device, dtype=x.dtype)
++        if mask.shape != x.shape or value.shape != x.shape:
++            raise ValueError("Constraint tensors must match the motion shape")
++        if not torch.all((mask == 0) | (mask == 1)):
++            raise ValueError("Known mask must contain only zeros and ones")  # batch x horizon x channels
+ 
+         start_point = self.n_timestep if start_point is None else start_point
+         for i in tqdm(reversed(range(0, start_point))):
+@@ -356,7 +360,7 @@ class GaussianDiffusion(nn.Module):
+             # sample x from step i to step i-1
+             x, _ = self.p_sample(x, cond, timesteps)
+             # enforce constraint between each denoising step
+-            value_ = self.q_sample(value, timesteps - 1) if (i > 0) else x
++            value_ = self.q_sample(value, timesteps - 1) if (i > 0) else value
+             x = value_ * mask + (1.0 - mask) * x
+ 
+             if return_diffusion:
